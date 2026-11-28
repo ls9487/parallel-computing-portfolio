@@ -1,0 +1,57 @@
+#!/bin/bash
+# Lab 3 CAAS: generic experiment set. Submitted by the submit_*.sh scripts (not directly).
+# Environment (set by the submit script through sbatch --export):
+#   SET    name of the set (output folder caas_out/<SET>_<jobid>)
+#   SPECS  space-separated runs "VERSION:rows:cols:poll_us", e.g. "N2_B2:4:4:0 N2_B2:4:4:200"
+#   REPS   measured repetitions (default 5)      WARMUP  warm-up rounds, not analysed (default 1)
+#   SEED0  base seed (default 2000): repetition r uses seed SEED0+r for EVERY spec (same workload)
+#   CYCLES simulation cycles (default 20)
+#   MAXTPN maximum MPI tasks allowed on one compute node (default 8): the ACTUAL placement
+#          (srun hostname) is checked and the job fails if any node holds more
+# Spec order is rotated every repetition (interleaving) to spread cluster-load drift over configs.
+# Any failed run, wrong ACK count or candidate mismatch -> non-zero exit (dependent jobs do not start).
+#SBATCH --partition=defq
+#SBATCH --time=00:10:00
+#SBATCH --cpus-per-task=1
+#SBATCH --mem-per-cpu=500M
+#SBATCH --output=%x_%j.out
+#SBATCH --error=%x_%j.err
+set -euo pipefail
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+export OMP_WAIT_POLICY=PASSIVE
+REPS=${REPS:-5}; WARMUP=${WARMUP:-1}; SEED0=${SEED0:-2000}; CYCLES=${CYCLES:-20}
+cd ~/lab3/code
+[ -x tools/check_candidates ] && [ -x lab3_N2_B2 ] || { echo "ERROR: binaries missing - run lab3_01_check.job first"; exit 1; }
+OUT=~/lab3/caas_out/${SET}_${SLURM_JOB_ID}
+mkdir -p "$OUT"
+{ echo "set=$SET job=$SLURM_JOB_ID nodes=$SLURM_JOB_NODELIST ntasks=$SLURM_NTASKS cpus-per-task=${SLURM_CPUS_PER_TASK:-1}"
+  echo "specs=$SPECS reps=$REPS warmup=$WARMUP seed0=$SEED0 cycles=$CYCLES"
+  echo "mpi=$(mpirun --version | head -1)"; echo "date=$(date '+%F %T')"
+  echo "source md5:"; md5sum *.c *.h Makefile tools/check_candidates.c; } > "$OUT/manifest.txt"
+cat "$OUT/manifest.txt"
+srun hostname | sort | uniq -c | tee "$OUT/placement.txt"
+MAXTPN=${MAXTPN:-8}
+maxon=$(awk '{if ($1 > m) m = $1} END {print m}' "$OUT/placement.txt")
+[ "$maxon" -le "$MAXTPN" ] || { echo "ERROR: placement has $maxon tasks on one node (limit $MAXTPN)"; exit 1; }
+echo "placement OK: max $maxon tasks per node (limit $MAXTPN)"
+
+read -r -a SP <<< "$SPECS"; NS=${#SP[@]}
+for (( rep = 1 - WARMUP; rep <= REPS; rep++ )); do
+  for (( i = 0; i < NS; i++ )); do
+    spec=${SP[$(( (i + rep + NS) % NS ))]}           # rotated order
+    IFS=: read -r V M N P <<< "$spec"
+    if (( rep <= 0 )); then L=warm${rep#-}_${V}_${M}x${N}_P${P}; seed=$SEED0; else L=${V}_${M}x${N}_P${P}_rep${rep}; seed=$((SEED0 + rep)); fi
+    NP=$(( M * N + 1 ))
+    srun -n $NP ./lab3_$V -m $M -n $N -P $P -r $seed -c $CYCLES -o "$OUT" -L "$L" > "$OUT/$L.console" 2>&1 \
+      || { echo "ERROR: $L exited non-zero"; tail -5 "$OUT/$L.console"; exit 1; }
+    acks=$(awk -F, 'NR==1{for(i=1;i<=NF;i++)h[$i]=i} NR==2{print $h["acks"]}' "$OUT/${L}_base_summary.csv")
+    [ "$acks" = "$(( M * N ))" ] || { echo "ERROR: $L ACKs $acks != $(( M * N ))"; exit 1; }
+    chk=$(./tools/check_candidates "$OUT" "$L") || { echo "ERROR: $L candidate check: $chk"; exit 1; }
+    if command -v python3 >/dev/null; then
+      pchk=$(python3 -I tools/check_candidates.py "$OUT" "$L") && [ "$pchk" = "$chk" ] \
+        || { echo "ERROR: $L python checker disagrees: $pchk"; exit 1; }
+    fi
+    echo "$L: $(tail -1 "$OUT/$L.console" | cut -c1-100) | $chk"
+  done
+done
+echo "SET $SET PASSED"

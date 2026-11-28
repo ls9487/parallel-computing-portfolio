@@ -1,0 +1,23 @@
+# base station B2, grid 3x3, validity 30.0 sim s = 3.000 real s
+[2.001] REPORT 1 from node 8 (2,2) cycle 2 NEW free=0 nb=[5:0:OK|7:1:OK] -> candidates 2;4;6
+[2.002] REPORT 1 from node 5 (1,2) cycle 2 NEW free=0 nb=[2:1:OK|8:0:OK|4:0:OK] -> candidates 1;3
+[12.001] REPORT 1 from node 6 (2,0) cycle 12 NEW free=1 nb=[3:1:OK|7:0:OK] -> candidates 0;4;8
+[13.002] REPORT 2 from node 6 (2,0) cycle 13 CONTINUING free=0 nb=[3:1:OK|7:1:OK] -> candidates 0;4;8
+[15.002] REPORT 1 from node 2 (0,2) cycle 15 NEW free=1 nb=[5:1:OK|1:1:OK] -> candidates 0;4;8
+[16.001] REPORT 1 from node 0 (0,0) cycle 16 NEW free=0 nb=[3:1:OK|1:0:OK] -> candidates 4
+[16.002] REPORT 1 from node 3 (1,0) cycle 16 NEW free=1 nb=[0:0:OK|6:0:OK|4:1:OK] -> no nodes available nearby 
+[17.001] REPORT 1 from node 7 (2,1) cycle 17 NEW free=0 nb=[4:0:OK|6:0:OK|8:1:OK] -> no nodes available nearby 
+[17.002] REPORT 2 from node 8 (2,2) cycle 17 NEW free=1 nb=[5:0:OK|7:0:OK] -> no nodes available nearby 
+[19.001] REPORT 2 from node 3 (1,0) cycle 19 NEW free=1 nb=[0:1:OK|6:0:OK|4:0:OK] -> candidates 1
+[20.001] simulation time reached (planned 20.000 s): TERMINATE sent to 9 nodes
+[20.002] ACK from node 5 (reports=1 ticks=0 timeouts=0)
+[20.002] ACK from node 8 (reports=2 ticks=0 timeouts=0)
+[20.002] ACK from node 0 (reports=1 ticks=21 timeouts=0)
+[20.002] ACK from node 1 (reports=0 ticks=0 timeouts=0)
+[20.002] ACK from node 2 (reports=1 ticks=0 timeouts=0)
+[20.002] ACK from node 4 (reports=0 ticks=0 timeouts=0)
+[20.002] ACK from node 6 (reports=2 ticks=0 timeouts=0)
+[20.003] ACK from node 7 (reports=1 ticks=0 timeouts=0)
+[20.003] ACK from node 3 (reports=2 ticks=0 timeouts=0)
+[20.003] all 9 ACKs received; finished. alerts(NEW)=9 reports=10
+send pool: capacity=52 peak_in_flight=1 waits_for_free_slot=0

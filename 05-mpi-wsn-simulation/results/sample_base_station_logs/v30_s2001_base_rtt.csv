@@ -1,0 +1,30 @@
+kind,type,peer,cycle,payload_bytes,value_us,detail
+event,host,0,,,,c0728c75970e
+calib,BASE_REPLY,0,,56,1.044,initiated by real sender; round-trip; p95=1.460;mean=1.097;n=50
+calib,TERMINATE,0,,4,0.959,initiated by real sender; round-trip; p95=1.392;mean=0.998;n=50
+calib,BASE_REPLY,1,,56,1.036,initiated by real sender; round-trip; p95=1.521;mean=1.144;n=50
+calib,TERMINATE,1,,4,0.996,initiated by real sender; round-trip; p95=1.406;mean=1.054;n=50
+calib,BASE_REPLY,2,,56,1.049,initiated by real sender; round-trip; p95=1.566;mean=3.523;n=50
+calib,TERMINATE,2,,4,0.984,initiated by real sender; round-trip; p95=1.489;mean=1.098;n=50
+calib,BASE_REPLY,3,,56,0.987,initiated by real sender; round-trip; p95=1.511;mean=1.046;n=50
+calib,TERMINATE,3,,4,0.996,initiated by real sender; round-trip; p95=1.452;mean=1.069;n=50
+calib,BASE_REPLY,4,,56,1.036,initiated by real sender; round-trip; p95=1.454;mean=1.073;n=50
+calib,TERMINATE,4,,4,0.994,initiated by real sender; round-trip; p95=1.424;mean=1.031;n=50
+calib,BASE_REPLY,5,,56,1.003,initiated by real sender; round-trip; p95=1.447;mean=1.071;n=50
+calib,TERMINATE,5,,4,0.975,initiated by real sender; round-trip; p95=1.478;mean=1.049;n=50
+calib,BASE_REPLY,6,,56,1.044,initiated by real sender; round-trip; p95=1.511;mean=1.162;n=50
+calib,TERMINATE,6,,4,0.991,initiated by real sender; round-trip; p95=1.471;mean=1.099;n=50
+calib,BASE_REPLY,7,,56,1.045,initiated by real sender; round-trip; p95=1.531;mean=1.161;n=50
+calib,TERMINATE,7,,4,0.979,initiated by real sender; round-trip; p95=1.113;mean=0.994;n=50
+calib,BASE_REPLY,8,,56,1.068,initiated by real sender; round-trip; p95=1.491;mean=1.138;n=50
+calib,TERMINATE,8,,4,0.986,initiated by real sender; round-trip; p95=1.484;mean=1.046;n=50
+rtt,TERMINATE_ACK,5,,32,992.250,includes draining
+rtt,TERMINATE_ACK,8,,32,1267.777,includes draining
+rtt,TERMINATE_ACK,0,,32,1270.103,includes draining
+rtt,TERMINATE_ACK,1,,32,1271.133,includes draining
+rtt,TERMINATE_ACK,2,,32,1271.946,includes draining
+rtt,TERMINATE_ACK,4,,32,1539.861,includes draining
+rtt,TERMINATE_ACK,6,,32,1541.487,includes draining
+rtt,TERMINATE_ACK,7,,32,1809.942,includes draining
+rtt,TERMINATE_ACK,3,,32,2092.678,includes draining
+event,cpu,0,,,,cpu_s=0.9070;wall_s=20.0250;poll_us=200

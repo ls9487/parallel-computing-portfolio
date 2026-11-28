@@ -1,0 +1,33 @@
+#!/bin/bash
+# Lab 3 CAAS step 2: CPU allocation pilot (1 CPU per MPI task).
+# 4x4 grid (17 MPI tasks), fixed placement: 6 tasks per node on 3 nodes, fixed --mem=3G per node.
+# Only --cpus-per-task differs between the two pilot jobs. 3 repetitions, N2+B2, random mode.
+# Uses the binaries built (Open MPI 4.1.5) by lab3_01_check.job. Any failed run -> non-zero exit.
+#SBATCH --job-name=lab3_cpu1
+#SBATCH --partition=defq
+#SBATCH --time=00:06:00
+#SBATCH --nodes=3
+#SBATCH --ntasks=17
+#SBATCH --ntasks-per-node=6
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=3G
+#SBATCH --output=lab3_02_cpu_pilot_c1_%j.out
+#SBATCH --error=lab3_02_cpu_pilot_c1_%j.err
+set -euo pipefail
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+export OMP_WAIT_POLICY=PASSIVE
+cd ~/lab3/code
+[ -x ./lab3_N2_B2 ] || { echo "ERROR: lab3_N2_B2 not built (run lab3_01_check.job first)"; exit 1; }
+OUT=~/lab3/caas_out/02_cpu_pilot_c1_${SLURM_JOB_ID}
+mkdir -p "$OUT"
+echo "Job $SLURM_JOB_ID nodes: $SLURM_JOB_NODELIST cpus-per-task=$SLURM_CPUS_PER_TASK"
+srun hostname | sort | uniq -c | tee "$OUT/placement.txt"
+for rep in 1 2 3; do
+  L=c1_rep$rep
+  srun ./lab3_N2_B2 -m 4 -n 4 -c 20 -r $((1000+rep)) -o "$OUT" -L "$L" > "$OUT/$L.console" 2>&1
+  tail -1 "$OUT/$L.console"
+  acks=$(awk -F, 'NR==1{for(i=1;i<=NF;i++)h[$i]=i} NR==2{print $h["acks"]}' "$OUT/${L}_base_summary.csv")
+  [ "$acks" = "16" ] || { echo "ERROR: $L expected 16 ACKs, got $acks"; exit 1; }
+done
+echo "PILOT c1 PASSED"
