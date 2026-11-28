@@ -1,0 +1,17 @@
+# build outputs
+*.o
+*.exe
+prime_serial
+prime_pthreads
+prime_openmp
+prime_mpi
+prime_hybrid
+rotate_*
+gds_bench
+05-mpi-wsn-simulation/src/lab3_*
+05-mpi-wsn-simulation/src/tools/check_candidates
+
+# program outputs
+Prime.txt
+*_Primes.txt
+results/demo*
