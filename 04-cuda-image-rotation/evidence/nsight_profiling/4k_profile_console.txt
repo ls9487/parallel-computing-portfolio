@@ -1,0 +1,5 @@
+Collecting data...
+Generating '%TEMP%\nsys-report-f6a2.qdstrm'
+[1/1] [0%                          ] nsight_4k.nsys-rep[1/1] [0%                          ] nsight_4k.nsys-rep[1/1] [==================78%       ] nsight_4k.nsys-rep[1/1] [===================79%      ] nsight_4k.nsys-rep[1/1] [========================100%] nsight_4k.nsys-rep[1/1] [========================100%] nsight_4k.nsys-rep
+Generated:
+	.\evidence\nsight_profiling\nsight_4k.nsys-rep

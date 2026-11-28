@@ -1,0 +1,6 @@
+Nsight Systems v6 GPU timeline. NOT an uninstrumented performance benchmark.
+warmup=0 and repetitions=1 deliberately expose exactly one 16-frame batch per mode.
+Mode execution order in source: pageable sync [0], pre-pinned sync [1], pre-pinned 2-stream [2].
+Look for H2D, kernel and D2H activities in default stream and two non-default streams.
+Overlap requires actual intersecting GPU activity intervals, not simply use of cudaMemcpyAsync.
+Nsight injection/tracing changes timing; do not compare these times with the v6 unprofiled throughput figures.

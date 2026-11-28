@@ -1,0 +1,16 @@
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU (SM 8.9)
+Image: 960x540 -> 1092x1010 expanded, angle=37 deg (visually CCW)
+Grid (35,127), block (32,8)
+Warmup=40, repetitions=15
+CPU BEFORE GPU                 mean=41.8772 ms; median=41.4374 ms; stddev=1.1205 ms
+CPU AFTER GPU                  mean=42.6046 ms; median=42.6225 ms; stddev=1.9128 ms
+GPU paired kernel              mean=0.0853 ms; median=0.0771 ms; stddev=0.0188 ms
+GPU paired pipeline            mean=0.8815 ms; median=0.8285 ms; stddev=0.1190 ms
+Paired validation: kernel > pipeline by >0.1ms: 0 / 15
+CPU baseline drift = 1.7221%
+CPU / GPU pipeline speedup (PROVISIONAL) = 47.9197x
+Validation: max channel difference=1, channels differing by >1=0, any difference=31
+PASS: all RGB channels within +/-1.
+Saved evidence\formal_paired_v4\_scratch.bmp
+Appended evidence\formal_paired_v4\r1_w960_h540_b32x8_summary.csv
+Appended paired raw trials evidence\formal_paired_v4\r1_w960_h540_b32x8_raw.csv

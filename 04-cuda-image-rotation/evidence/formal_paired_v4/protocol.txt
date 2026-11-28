@@ -1,0 +1,7 @@
+Formal paired benchmark, v3 CUDA source, RTX 4050 AC-power intended.
+Angle 37 deg, bilinear inverse mapping, expanded canvas, synthetic RGB8 input.
+GPU warm-ups=40, repetitions=15, CPU warm-ups=3 before each CPU batch.
+Eight resolutions x four block configurations x two counterbalanced rounds = 64 configuration-runs.
+In-memory pipeline includes H2D, kernel and D2H. Excludes image disk I/O and allocations.
+Measurements from round 1 and round 2 must both be retained, no outlier deletion.
+Start date and time: 10/10/2026 10:37:16.02

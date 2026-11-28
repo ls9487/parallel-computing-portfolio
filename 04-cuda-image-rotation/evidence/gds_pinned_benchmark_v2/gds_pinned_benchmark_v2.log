@@ -1,0 +1,65 @@
+Input: /work/fit3143_gds_benchmark_v2_input_64MiB.bin (64 MiB; OVERWRITTEN)
+CSV: gds_pinned_benchmark_v2.csv (OVERWRITTEN)
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU
+Page-locked memory: cudaMallocHost(64 MiB) PASS
+cuFileDriverOpen: PASS
+cuFileHandleRegister: PASS
+
+=== 1 MiB ===
+  PASS: pread_pageable_H2D: all 1048576 GPU bytes match
+  PASS: pread_pinned_H2D: all 1048576 GPU bytes match
+  PASS: cufile_compat: all 1048576 GPU bytes match
+  PASS: post-run pread_pageable_H2D: all 1048576 GPU bytes match
+  PASS: post-run pread_pinned_H2D: all 1048576 GPU bytes match
+  PASS: post-run cufile_compat: all 1048576 GPU bytes match
+  Trials per method: 24
+  pread_pageable_H2D: median 0.2173 ms | mean 0.2638 ms | min 0.1912 ms | max 0.5817 ms
+    Median pread 0.0548 ms; median H2D+sync 0.1623 ms
+  pread_pinned_H2D: median 0.2380 ms | mean 0.2484 ms | min 0.2000 ms | max 0.3695 ms
+    Median pread 0.0997 ms; median H2D+sync 0.1369 ms
+  cufile_compat: median 0.2514 ms | mean 0.2683 ms | min 0.2128 ms | max 0.3553 ms
+  Median speed ratios (>1 means numerator method slower):
+    pageable / pinned = 0.9130x
+    pageable / cuFile = 0.8642x
+    pinned / cuFile   = 0.9465x
+
+=== 16 MiB ===
+  PASS: pread_pageable_H2D: all 16777216 GPU bytes match
+  PASS: pread_pinned_H2D: all 16777216 GPU bytes match
+  PASS: cufile_compat: all 16777216 GPU bytes match
+  PASS: post-run pread_pageable_H2D: all 16777216 GPU bytes match
+  PASS: post-run pread_pinned_H2D: all 16777216 GPU bytes match
+  PASS: post-run cufile_compat: all 16777216 GPU bytes match
+  Trials per method: 24
+  pread_pageable_H2D: median 4.5092 ms | mean 4.5592 ms | min 3.7326 ms | max 5.7332 ms
+    Median pread 2.1313 ms; median H2D+sync 2.1353 ms
+  pread_pinned_H2D: median 3.6970 ms | mean 3.8025 ms | min 3.3200 ms | max 4.4440 ms
+    Median pread 2.0675 ms; median H2D+sync 1.5271 ms
+  cufile_compat: median 3.0039 ms | mean 3.0969 ms | min 2.8114 ms | max 3.6817 ms
+  Median speed ratios (>1 means numerator method slower):
+    pageable / pinned = 1.2197x
+    pageable / cuFile = 1.5011x
+    pinned / cuFile   = 1.2308x
+
+=== 64 MiB ===
+  PASS: pread_pageable_H2D: all 67108864 GPU bytes match
+  PASS: pread_pinned_H2D: all 67108864 GPU bytes match
+  PASS: cufile_compat: all 67108864 GPU bytes match
+  PASS: post-run pread_pageable_H2D: all 67108864 GPU bytes match
+  PASS: post-run pread_pinned_H2D: all 67108864 GPU bytes match
+  PASS: post-run cufile_compat: all 67108864 GPU bytes match
+  Trials per method: 24
+  pread_pageable_H2D: median 15.4447 ms | mean 16.3509 ms | min 14.8312 ms | max 24.3537 ms
+    Median pread 7.8105 ms; median H2D+sync 7.7533 ms
+  pread_pinned_H2D: median 14.0469 ms | mean 14.4788 ms | min 13.5013 ms | max 18.5578 ms
+    Median pread 7.8103 ms; median H2D+sync 6.2377 ms
+  cufile_compat: median 9.7412 ms | mean 9.8253 ms | min 9.3204 ms | max 11.9440 ms
+  Median speed ratios (>1 means numerator method slower):
+    pageable / pinned = 1.0995x
+    pageable / cuFile = 1.5855x
+    pinned / cuFile   = 1.4420x
+
+PASS: all 3 methods passed pre/post GPU byte-for-byte checks.
+CSV: gds_pinned_benchmark_v2.csv
+LIMITATIONS: WSL2, GeForce RTX GPU, ext4, warm page cache; pinned buffer preallocated, CUDA sync included in host timing.
+cuFile COMPAT is CPU-staged, NOT native DMA. Not a raw SSD throughput measurement.

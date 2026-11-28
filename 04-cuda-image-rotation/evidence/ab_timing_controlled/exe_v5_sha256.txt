@@ -1,0 +1,3 @@
+SHA256 hash of ab_transfer_v5.exe:
+3565aaed78626700e4c37b449aab2e74f2dbba971ea39d97b1e70a6be4dcf018
+CertUtil: -hashfile command completed successfully.

@@ -1,0 +1,3 @@
+SHA256 hash of image_rotation_paired_v3.cu:
+5fa93ef2e493de89880b4f06c443a6d1a00aa73e644b32d762e9def2e91fc2e9
+CertUtil: -hashfile command completed successfully.

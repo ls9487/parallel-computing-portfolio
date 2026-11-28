@@ -1,0 +1,10 @@
+FIT3143 cuFile Compatibility-Mode Smoke Test (NOT direct GDS DMA)
+CUFILE_FORCE_COMPAT_MODE=true
+Generated 1048576 bytes in /work/cufile_input_1MiB.bin
+cudaMalloc: 1048576 bytes of GPU device memory allocated
+cuFileDriverOpen: PASS
+cuFileHandleRegister: PASS
+cuFileRead returned: 1048576 bytes
+PASS: cuFileRead read 1048576 bytes into GPU memory; all bytes matched.
+MODE: cuFile forced compatibility path (CPU-staged), NOT native GDS DMA.
+LIMITATIONS: WSL2, GeForce RTX 4050, Docker ext4 volume; no performance claim.

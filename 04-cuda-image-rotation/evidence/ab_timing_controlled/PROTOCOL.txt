@@ -1,0 +1,8 @@
+controlled A/B protocol
+v3 paired-pipeline versus v5 staged-pipeline; identical rotation kernel but different synchronization protocols.
+Same input dimensions, angle=37, block=16x16, warmups=40, repetitions=15.
+1080p: v3-v5-v5-v3. 4K: v5-v3-v3-v5.
+Compile originals from source with nvcc -std=c++17 -O2 -arch=sm_89.
+v3 has CPU before/after phases; v5 uses correctness-only CPU reference, so workload outside measured phase differs.
+No source changes. Do not interpret the observed differences as proof of a causal mechanism.
+All results recorded as independent runs; disk output generated after timing is reused per resolution.

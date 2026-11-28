@@ -1,0 +1,9 @@
+ 11-10-2026 20:27:10:126 [pid=4350 tid=4350] NOTICE  cufio-drv:1138 forcing cufile into compatible mode
+ 11-10-2026 20:27:10:144 [pid=4350 tid=4350] NOTICE  cufio_core:736 Skipping building device topology for compat mode
+ 11-10-2026 20:27:10:144 [pid=4350 tid=4350] NOTICE  cufio-drv:938 GPU deviceid: 0 ( NVIDIA GeForce RTX 4050 Laptop GPU ) no native GDS - compat mode only
+ 11-10-2026 20:56:50:203 [pid=4458 tid=4458] NOTICE  cufio-drv:1138 forcing cufile into compatible mode
+ 11-10-2026 20:56:50:217 [pid=4458 tid=4458] NOTICE  cufio_core:736 Skipping building device topology for compat mode
+ 11-10-2026 20:56:50:217 [pid=4458 tid=4458] NOTICE  cufio-drv:938 GPU deviceid: 0 ( NVIDIA GeForce RTX 4050 Laptop GPU ) no native GDS - compat mode only
+ 11-10-2026 21:34:11:505 [pid=4555 tid=4555] NOTICE  cufio-drv:1138 forcing cufile into compatible mode
+ 11-10-2026 21:34:11:522 [pid=4555 tid=4555] NOTICE  cufio_core:736 Skipping building device topology for compat mode
+ 11-10-2026 21:34:11:522 [pid=4555 tid=4555] NOTICE  cufio-drv:938 GPU deviceid: 0 ( NVIDIA GeForce RTX 4050 Laptop GPU ) no native GDS - compat mode only

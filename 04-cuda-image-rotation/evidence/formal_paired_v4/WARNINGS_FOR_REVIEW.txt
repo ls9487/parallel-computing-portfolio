@@ -1,0 +1,24 @@
+Formal paired v4: diagnostics flagged for later review. No measurements were deleted.
+r1_w1600_h900_b32x8 -- diagnostic warning, not cleared for final speedup claim.
+r1_w1920_h1080_b8x8 -- diagnostic warning, not cleared for final speedup claim.
+r1_w1920_h1080_b16x16 -- diagnostic warning, not cleared for final speedup claim.
+r1_w1920_h1080_b32x8 -- diagnostic warning, not cleared for final speedup claim.
+r1_w1920_h1080_b32x16 -- diagnostic warning, not cleared for final speedup claim.
+r1_w2560_h1440_b8x8 -- diagnostic warning, not cleared for final speedup claim.
+r1_w2560_h1440_b32x8 -- diagnostic warning, not cleared for final speedup claim.
+r1_w2560_h1440_b32x16 -- diagnostic warning, not cleared for final speedup claim.
+r2_w3840_h2160_b16x16 -- diagnostic warning, not cleared for final speedup claim.
+r2_w3200_h1800_b16x16 -- diagnostic warning, not cleared for final speedup claim.
+r2_w2560_h1440_b32x16 -- diagnostic warning, not cleared for final speedup claim.
+r2_w2560_h1440_b32x8 -- diagnostic warning, not cleared for final speedup claim.
+r2_w2560_h1440_b16x16 -- diagnostic warning, not cleared for final speedup claim.
+r2_w2560_h1440_b8x8 -- diagnostic warning, not cleared for final speedup claim.
+r2_w1920_h1080_b32x16 -- diagnostic warning, not cleared for final speedup claim.
+r2_w1920_h1080_b32x8 -- diagnostic warning, not cleared for final speedup claim.
+r2_w1920_h1080_b16x16 -- diagnostic warning, not cleared for final speedup claim.
+r2_w1920_h1080_b8x8 -- diagnostic warning, not cleared for final speedup claim.
+r2_w1600_h900_b32x16 -- diagnostic warning, not cleared for final speedup claim.
+r2_w1600_h900_b32x8 -- diagnostic warning, not cleared for final speedup claim.
+r2_w1600_h900_b16x16 -- diagnostic warning, not cleared for final speedup claim.
+r2_w1600_h900_b8x8 -- diagnostic warning, not cleared for final speedup claim.
+r2_w1280_h720_b32x16 -- diagnostic warning, not cleared for final speedup claim.

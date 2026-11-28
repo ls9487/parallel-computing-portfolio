@@ -1,0 +1,4 @@
+safe resume, 4K only. Original 1080p data retained.
+Same executables and source SHA-256 as initial run.
+3840x2160, angle=37, CUDA block=16x16, warmups=40, trials=15.
+Order: v5, v3, v3, v5. Measurements not a causal isolation.

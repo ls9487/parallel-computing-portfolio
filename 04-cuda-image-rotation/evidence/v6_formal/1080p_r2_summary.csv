@@ -1,0 +1,4 @@
+input_resolution,block,angle_deg,batch_frames,mode,repetitions,mean_batch_ms,median_batch_ms,stddev_batch_ms,throughput_images_s,speedup_vs_pageable,max_rgb_difference
+1920x1080,16x16,37,16,"Pageable synchronous",20,33.519895,33.39055,1.68317493163,477.328464185,1,1
+1920x1080,16x16,37,16,"Pre-pinned synchronous",20,27.21225,27.13,0.243921334655,587.970491231,1.23179432057,1
+1920x1080,16x16,37,16,"Pre-pinned 2-stream batch",20,27.660255,27.49645,0.317128443182,578.447306433,1.21184331092,1

@@ -1,0 +1,3 @@
+SHA256 hash of image_rotation_optimization_v6.cu:
+242460df831794bac2f9dc9f04881aa7953ac0f1bbd2cf1936b3c719ecdec2d1
+CertUtil: -hashfile command completed successfully.

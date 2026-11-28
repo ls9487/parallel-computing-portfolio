@@ -1,0 +1,13 @@
+v6 OPTIONAL optimisation feasibility benchmark (NOT previous formal dataset)
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU, asyncEngineCount=1
+Input: 1920x1080 -> expanded: 2184x2019, rotation: 37 degrees
+Block: (16,16), batch: 16 independent repeated frames, warmups: 5, repetitions per mode: 20
+Pinned input pre-staging, buffer allocation and disk I/O EXCLUDED.
+Correctness max RGB difference: pageable=1, pinned=1, stream0=1, stream1=1
+Pageable synchronous             batch mean=36.49186 ms; per image=2.28074 ms; throughput=438.45389 images/s; stddev=6.04803 ms
+Pre-pinned synchronous           batch mean=27.71006 ms; per image=1.73188 ms; throughput=577.40773 images/s; stddev=1.22412 ms
+Pre-pinned 2-stream batch        batch mean=28.42881 ms; per image=1.77680 ms; throughput=562.80945 images/s; stddev=0.95338 ms
+Relative throughput: Pre-pinned synchronous / pageable = 1.31692x
+Relative throughput: Pre-pinned 2-stream batch / pageable = 1.28362x
+PASS: all three modes match serial CPU reference within +/-1 RGB.
+CAUTION: stream overlap is only POSSIBLE, not proven by this timing alone.

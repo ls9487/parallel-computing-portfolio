@@ -1,0 +1,3 @@
+SHA256 hash of image_rotation_transfer_probe_v5.exe:
+8887648e59290f7615c91b8805667d3937f3f4037554cd3502fff9813d7461c5
+CertUtil: -hashfile command completed successfully.

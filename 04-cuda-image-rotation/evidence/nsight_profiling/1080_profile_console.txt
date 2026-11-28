@@ -1,0 +1,5 @@
+Collecting data...
+Generating '%TEMP%\nsys-report-0a2f.qdstrm'
+[1/1] [0%                          ] nsight_1080.nsys-rep[1/1] [0%                          ] nsight_1080.nsys-rep[1/1] [==================78%       ] nsight_1080.nsys-rep[1/1] [===================79%      ] nsight_1080.nsys-rep[1/1] [========================100%] nsight_1080.nsys-rep[1/1] [========================100%] nsight_1080.nsys-rep
+Generated:
+	.\evidence\nsight_profiling\nsight_1080.nsys-rep

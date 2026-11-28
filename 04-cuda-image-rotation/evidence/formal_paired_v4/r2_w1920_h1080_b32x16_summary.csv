@@ -1,0 +1,2 @@
+gpu,input_width,input_height,output_width,output_height,angle_deg,block_x,block_y,gpu_warmups,repeats,cpu_before_mean_ms,cpu_after_mean_ms,cpu_drift_pct,paired_kernel_mean_ms,paired_kernel_sd_ms,gpu_pipeline_mean_ms,gpu_pipeline_sd_ms,cpu_to_pipeline_speedup_provisional,paired_kernel_gt_pipeline_count,channels_diff_gt1,max_channel_diff
+"NVIDIA GeForce RTX 4050 Laptop GPU",1920,1080,2184,2019,37,32,16,40,15,193.58464,271.16664,33.3864599577,0.268366933862,0.0272015427246,3.20744666667,0.30123327144,72.448793121,0,0,1

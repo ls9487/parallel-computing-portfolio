@@ -1,0 +1,7 @@
+Generating SQLite file .\evidence\nsight_profiling\nsight_4k.sqlite from .\evidence\nsight_profiling\nsight_4k.nsys-rep
+Processing [.\evidence\nsight_profiling\nsight_4k.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2025.3.2\host-windows-x64\reports\cuda_gpu_kern_sum.py]... 
+SKIPPED: .\evidence\nsight_profiling\nsight_4k.sqlite file does not contain StringIds table.
+
+Processing [.\evidence\nsight_profiling\nsight_4k.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2025.3.2\host-windows-x64\reports\cuda_gpu_mem_time_sum.py]... 
+SKIPPED: .\evidence\nsight_profiling\nsight_4k.sqlite does not contain GPU memory data.
+

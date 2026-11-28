@@ -1,0 +1,20 @@
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU (SM 8.9)
+Input: 1920x1080 -> output: 2184x2019 expanded; angle=37 deg CCW
+Grid (137,127), block (16,16)
+H2D bytes=6220800, D2H bytes=13228488
+Warmups=40, repetitions=15
+Timing: synchronous pageable host-copy stages; allocation and disk I/O excluded.
+H2D transfer stage             mean=0.6554 ms; median=0.5945 ms; stddev=0.1111 ms
+Kernel stage (host wall)       mean=0.2365 ms; median=0.2220 ms; stddev=0.0259 ms
+D2H transfer stage             mean=1.3298 ms; median=1.2422 ms; stddev=0.1911 ms
+Total staged pipeline          mean=2.2218 ms; median=2.0567 ms; stddev=0.2972 ms
+Kernel device event only       mean=0.2209 ms; median=0.2121 ms; stddev=0.0189 ms
+Share of staged pipeline: H2D 29.50%, kernel stage 10.65%, D2H 59.85%
+Device kernel event / staged pipeline = 9.94%
+Max stage-sum error = 0.0000000 ms
+Kernel-event > host kernel-stage violations = 0
+Validation: max channel difference=1, channels differing by >1=0, any difference=174
+PASS: correctness +/-1; coherent staged timing.
+Saved .\evidence\ab_timing_controlled\scratch_1080.bmp
+Saved summary .\evidence\ab_timing_controlled\three_1080_v5_summary.csv
+Saved raw .\evidence\ab_timing_controlled\three_1080_v5_raw.csv

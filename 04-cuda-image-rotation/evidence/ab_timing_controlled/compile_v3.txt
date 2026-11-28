@@ -1,0 +1,12 @@
+image_rotation_paired_v3.cu(238): warning #177-D: function "appendCsv" was declared but never referenced
+  static void appendCsv(const std::string& path,const char* gpu,const Options& o,
+              ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+image_rotation_paired_v3.cu(261): warning #177-D: function "appendRawCsv" was declared but never referenced
+  static void appendRawCsv(const std::string& path, const char* gpu,
+              ^
+
+image_rotation_paired_v3.cu
+tmpxft_0000096c_00000000-7_image_rotation_paired_v3.cudafe1.cpp
