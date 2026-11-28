@@ -1,0 +1,68 @@
+===== Graph 3 Formal Open MPI Scaling =====
+Job ID: 147711
+Date: Sat Sep 19 13:58:12 AEST 2026
+Node(s): student-caas-n01
+Allocated MPI task slots: 16
+Allocated CPUs per task: 1
+Fixed N: 1000000000
+Processes tested: 1 2 4 8 16 32
+
+===== Warm-ups =====
+Warm-up: 1 processes
+Warm-up: 2 processes
+Warm-up: 4 processes
+Warm-up: 8 processes
+Warm-up: 16 processes
+Warm-up: 32 processes
+
+===== Measured round 1 =====
+Run=1 Position=1 Processes=1 Overall=3.601282s
+Run=1 Position=2 Processes=2 Overall=2.697596s
+Run=1 Position=3 Processes=4 Overall=2.359427s
+Run=1 Position=4 Processes=8 Overall=2.073787s
+Run=1 Position=5 Processes=16 Overall=2.120285s
+Run=1 Position=6 Processes=32 Overall=5.862337s
+
+===== Measured round 2 =====
+Run=2 Position=1 Processes=2 Overall=2.596003s
+Run=2 Position=2 Processes=4 Overall=2.256530s
+Run=2 Position=3 Processes=8 Overall=2.201954s
+Run=2 Position=4 Processes=16 Overall=1.981242s
+Run=2 Position=5 Processes=32 Overall=2.350882s
+Run=2 Position=6 Processes=1 Overall=3.265032s
+
+===== Measured round 3 =====
+Run=3 Position=1 Processes=4 Overall=2.239680s
+Run=3 Position=2 Processes=8 Overall=2.052724s
+Run=3 Position=3 Processes=16 Overall=1.985170s
+Run=3 Position=4 Processes=32 Overall=2.826915s
+Run=3 Position=5 Processes=1 Overall=3.301546s
+Run=3 Position=6 Processes=2 Overall=3.010486s
+
+===== Measured round 4 =====
+Run=4 Position=1 Processes=8 Overall=2.215143s
+Run=4 Position=2 Processes=16 Overall=1.987451s
+Run=4 Position=3 Processes=32 Overall=2.404111s
+Run=4 Position=4 Processes=1 Overall=3.409876s
+Run=4 Position=5 Processes=2 Overall=2.761026s
+Run=4 Position=6 Processes=4 Overall=2.348937s
+
+===== Measured round 5 =====
+Run=5 Position=1 Processes=16 Overall=1.996784s
+Run=5 Position=2 Processes=32 Overall=4.287664s
+Run=5 Position=3 Processes=1 Overall=3.376228s
+Run=5 Position=4 Processes=2 Overall=2.619158s
+Run=5 Position=5 Processes=4 Overall=2.300274s
+Run=5 Position=6 Processes=8 Overall=2.079974s
+
+===== Measured round 6 =====
+Run=6 Position=1 Processes=32 Overall=4.749975s
+Run=6 Position=2 Processes=1 Overall=3.305615s
+Run=6 Position=3 Processes=2 Overall=2.754279s
+Run=6 Position=4 Processes=4 Overall=2.283084s
+Run=6 Position=5 Processes=8 Overall=2.103485s
+Run=6 Position=6 Processes=16 Overall=2.117861s
+
+===== Graph 3 Open MPI scaling complete =====
+Raw CSV: graph3_mpi_raw_147711.csv
+Metadata: graph3_mpi_metadata_147711.txt

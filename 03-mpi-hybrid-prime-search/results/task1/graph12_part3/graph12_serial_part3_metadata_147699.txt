@@ -1,0 +1,17 @@
+Experiment: Graph 1/2 formal serial baseline
+Part: 3 of 3
+Job ID: 147699
+Date: Sat Sep 19 12:48:44 AEST 2026
+Allocated node(s): student-caas-n01
+CPU model: AMD EPYC 7763 64-Core Processor
+Compiler: gcc (GCC) 11.2.0
+Compiler flags: -O3 -std=c11 -Wall -Wextra -Wpedantic
+Cores allocated: 1
+Segment size (odd candidates): 65536
+Output method: buffered text writer
+Warm-up runs per N: 1
+Measured runs per N: 5
+Overall N range: 600000000 to 1180000000
+Overall N step: 20000000
+Overall number of N values: 30
+This part N values: 1000000000 1020000000 1040000000 1060000000 1080000000 1100000000 1120000000 1140000000 1160000000 1180000000

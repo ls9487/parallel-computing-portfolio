@@ -1,0 +1,18 @@
+Experiment: Graph 1/2 formal OpenMP comparison
+Part: 2 of 3
+Job ID: 147697
+Date: Sat Sep 19 12:42:42 AEST 2026
+Allocated node(s): student-caas-n01
+CPU model: AMD EPYC 7763 64-Core Processor
+Compiler: gcc (GCC) 11.2.0
+Compiler flags: -O3 -std=c11 -Wall -Wextra -Wpedantic -fopenmp
+OpenMP threads: 16
+Cores allocated: 16
+Segment size (odd candidates): 65536
+Output method: buffered text writer
+Warm-up runs per N: 1
+Measured runs per N: 5
+Overall N range: 600000000 to 1180000000
+Overall N step: 20000000
+Overall number of N values: 30
+This part N values: 800000000 820000000 840000000 860000000 880000000 900000000 920000000 940000000 960000000 980000000

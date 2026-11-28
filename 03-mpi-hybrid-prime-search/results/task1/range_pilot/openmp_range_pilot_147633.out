@@ -1,0 +1,55 @@
+===== OpenMP 16-thread common-range pilot =====
+Job ID: 147633
+Node(s): student-caas-n01
+Processes: 1
+CPUs per task: 16
+Pilot only - not final graph evidence.
+
+===== N=500000000 =====
+Prime search complete.
+N: 500000000
+Prime count: 26355867
+OpenMP threads: 16
+Segment size (odd candidates): 65536
+Base-prime time (s): 0.000044
+Parallel segmented search time (s): 0.055044
+Prime file write time (s): 0.614178
+Computational time only (s): 0.055089
+Overall time (s): 1.478284
+
+===== N=600000000 =====
+Prime search complete.
+N: 600000000
+Prime count: 31324703
+OpenMP threads: 16
+Segment size (odd candidates): 65536
+Base-prime time (s): 0.000049
+Parallel segmented search time (s): 0.062422
+Prime file write time (s): 0.721755
+Computational time only (s): 0.062472
+Overall time (s): 1.957192
+
+===== N=800000000 =====
+Prime search complete.
+N: 800000000
+Prime count: 41146179
+OpenMP threads: 16
+Segment size (odd candidates): 65536
+Base-prime time (s): 0.000053
+Parallel segmented search time (s): 0.081851
+Prime file write time (s): 0.951547
+Computational time only (s): 0.081903
+Overall time (s): 2.522643
+
+===== N=1000000000 =====
+Prime search complete.
+N: 1000000000
+Prime count: 50847534
+OpenMP threads: 16
+Segment size (odd candidates): 65536
+Base-prime time (s): 0.000061
+Parallel segmented search time (s): 0.100969
+Prime file write time (s): 1.186188
+Computational time only (s): 0.101030
+Overall time (s): 2.429348
+

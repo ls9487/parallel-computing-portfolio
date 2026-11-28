@@ -1,0 +1,117 @@
+#!/bin/bash
+#SBATCH --job-name=task2_correctness
+#SBATCH --time=00:05:00
+#SBATCH --mem=8G
+#SBATCH --nodes=1
+#SBATCH --nodelist=student-caas-n01
+#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=4
+#SBATCH --ntasks-per-node=4
+#SBATCH --partition=defq
+#SBATCH --output=task2_correctness_%j.out
+#SBATCH --error=task2_correctness_%j.err
+
+set -euo pipefail
+
+N=1000000
+EXPECTED_COUNT=78498
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+
+export OMP_DYNAMIC=FALSE
+export OMP_PROC_BIND=FALSE
+
+extract_value() {
+    local label="$1"
+    local data="$2"
+    printf '%s\n' "${data}" | awk -F': ' -v key="${label}" '$1 == key {print $2; exit}'
+}
+
+echo "===== Task 2 Hybrid Correctness Check ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "CPU model: $(lscpu | awk -F: '/Model name/ {gsub(/^[ \t]+/, \"\", $2); print $2; exit}')"
+echo "N: ${N}"
+echo "Expected prime count: ${EXPECTED_COUNT}"
+echo
+
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic -fopenmp \
+    task2_hybrid.c -lm -o task2
+
+gcc -O3 -std=c11 -Wall -Wextra -Wpedantic \
+    serial_segmented_sieve_fastio.c -lm -o serial_segmented_sieve
+
+echo "----- Serial reference -----"
+srun --nodes=1 --ntasks=1 --cpus-per-task=1 ./serial_segmented_sieve "${N}" > serial_reference.out
+SERIAL_COUNT=$(awk -F': ' '$1 == "Prime count" {print $2; exit}' serial_reference.out)
+
+if [ "${SERIAL_COUNT}" != "${EXPECTED_COUNT}" ]; then
+    echo "ERROR: serial reference count ${SERIAL_COUNT} != ${EXPECTED_COUNT}"
+    exit 1
+fi
+
+echo "Serial prime count: ${SERIAL_COUNT}"
+echo
+
+run_hybrid_check() {
+    local mpi_processes="$1"
+    local threads="$2"
+    local output
+    local count
+    local actual_processes
+    local actual_threads
+
+    export OMP_NUM_THREADS="${threads}"
+
+    echo "----- Hybrid ${mpi_processes} MPI x ${threads} OpenMP -----"
+
+    output=$(srun --nodes=1 \
+                  --ntasks="${mpi_processes}" \
+                  --cpus-per-task="${threads}" \
+                  ./task2 "${N}")
+
+    printf '%s\n' "${output}"
+
+    count=$(extract_value "Prime count" "${output}")
+    actual_processes=$(extract_value "MPI processes" "${output}")
+    actual_threads=$(extract_value "OpenMP threads per process" "${output}")
+
+    if [ "${count}" != "${EXPECTED_COUNT}" ]; then
+        echo "ERROR: prime count ${count} != ${EXPECTED_COUNT}"
+        exit 1
+    fi
+
+    if [ "${actual_processes}" != "${mpi_processes}" ]; then
+        echo "ERROR: expected ${mpi_processes} MPI processes, got ${actual_processes}"
+        exit 1
+    fi
+
+    if [ "${actual_threads}" != "${threads}" ]; then
+        echo "ERROR: expected ${threads} OpenMP threads/process, got ${actual_threads}"
+        exit 1
+    fi
+
+    if [ "$(wc -l < Hybrid_Primes.txt)" -ne "${EXPECTED_COUNT}" ]; then
+        echo "ERROR: Hybrid_Primes.txt line count is incorrect"
+        exit 1
+    fi
+
+    sort -n -c Hybrid_Primes.txt
+
+    if ! cmp -s Hybrid_Primes.txt Serial_Primes.txt; then
+        echo "ERROR: Hybrid_Primes.txt differs from serial reference"
+        exit 1
+    fi
+
+    echo "Correctness: PASS"
+    echo
+
+    rm -f Hybrid_Primes.txt
+}
+
+run_hybrid_check 1 1
+run_hybrid_check 2 2
+run_hybrid_check 4 4
+
+echo "===== Task 2 correctness check: PASS ====="

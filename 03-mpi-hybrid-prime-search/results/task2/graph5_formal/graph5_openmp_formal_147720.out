@@ -1,0 +1,64 @@
+===== Graph 5 Formal OpenMP Matched-Worker Scaling =====
+Job ID: 147720
+Date: Sat Sep 19 15:01:38 AEST 2026
+Node(s): student-caas-n01
+Fixed N: 1000000000
+OpenMP threads: 1 4 9 16
+
+===== Warm-ups =====
+Warm-up: 1 threads
+Warm-up: 4 threads
+Warm-up: 9 threads
+Warm-up: 16 threads
+
+===== Measured round 1 =====
+Run=1 Position=1 OpenMPThreads=1 Overall=4.024864s
+Run=1 Position=2 OpenMPThreads=4 Overall=2.661506s
+Run=1 Position=3 OpenMPThreads=9 Overall=3.148128s
+Run=1 Position=4 OpenMPThreads=16 Overall=2.855838s
+
+===== Measured round 2 =====
+Run=2 Position=1 OpenMPThreads=4 Overall=2.666086s
+Run=2 Position=2 OpenMPThreads=9 Overall=2.370496s
+Run=2 Position=3 OpenMPThreads=16 Overall=2.157717s
+Run=2 Position=4 OpenMPThreads=1 Overall=3.628950s
+
+===== Measured round 3 =====
+Run=3 Position=1 OpenMPThreads=9 Overall=2.226443s
+Run=3 Position=2 OpenMPThreads=16 Overall=2.071076s
+Run=3 Position=3 OpenMPThreads=1 Overall=3.638167s
+Run=3 Position=4 OpenMPThreads=4 Overall=2.490212s
+
+===== Measured round 4 =====
+Run=4 Position=1 OpenMPThreads=16 Overall=2.694535s
+Run=4 Position=2 OpenMPThreads=1 Overall=3.651858s
+Run=4 Position=3 OpenMPThreads=4 Overall=2.650276s
+Run=4 Position=4 OpenMPThreads=9 Overall=2.200569s
+
+===== Measured round 5 =====
+Run=5 Position=1 OpenMPThreads=1 Overall=3.496673s
+Run=5 Position=2 OpenMPThreads=4 Overall=2.529495s
+Run=5 Position=3 OpenMPThreads=9 Overall=2.150614s
+Run=5 Position=4 OpenMPThreads=16 Overall=2.078714s
+
+===== Measured round 6 =====
+Run=6 Position=1 OpenMPThreads=4 Overall=2.512370s
+Run=6 Position=2 OpenMPThreads=9 Overall=2.274983s
+Run=6 Position=3 OpenMPThreads=16 Overall=2.466704s
+Run=6 Position=4 OpenMPThreads=1 Overall=3.598688s
+
+===== Measured round 7 =====
+Run=7 Position=1 OpenMPThreads=9 Overall=2.143460s
+Run=7 Position=2 OpenMPThreads=16 Overall=2.111531s
+Run=7 Position=3 OpenMPThreads=1 Overall=3.579399s
+Run=7 Position=4 OpenMPThreads=4 Overall=2.600409s
+
+===== Measured round 8 =====
+Run=8 Position=1 OpenMPThreads=16 Overall=2.178337s
+Run=8 Position=2 OpenMPThreads=1 Overall=3.698080s
+Run=8 Position=3 OpenMPThreads=4 Overall=2.491634s
+Run=8 Position=4 OpenMPThreads=9 Overall=2.353718s
+
+===== Graph 5 OpenMP matched-worker scaling complete =====
+Raw CSV: graph5_openmp_raw_147720.csv
+Metadata: graph5_openmp_metadata_147720.txt

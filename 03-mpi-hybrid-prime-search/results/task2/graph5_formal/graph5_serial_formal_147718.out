@@ -1,0 +1,19 @@
+===== Graph 5 Formal Serial Baseline =====
+Job ID: 147718
+Date: Sat Sep 19 14:58:51 AEST 2026
+Node(s): student-caas-n01
+Fixed N: 1000000000
+
+----- Warm-up -----
+Run=1 Overall=3.852704s PrimeCount=50847534
+Run=2 Overall=4.354859s PrimeCount=50847534
+Run=3 Overall=4.143778s PrimeCount=50847534
+Run=4 Overall=4.447022s PrimeCount=50847534
+Run=5 Overall=4.258675s PrimeCount=50847534
+Run=6 Overall=4.215002s PrimeCount=50847534
+Run=7 Overall=4.467780s PrimeCount=50847534
+Run=8 Overall=4.198035s PrimeCount=50847534
+
+===== Graph 5 serial baseline complete =====
+Raw CSV: graph5_serial_raw_147718.csv
+Metadata: graph5_serial_metadata_147718.txt

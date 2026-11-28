@@ -1,0 +1,14 @@
+Experiment: Graph 5 hybrid development pilot
+Job ID: 147716
+Date: Sat Sep 19 14:51:32 AEST 2026
+Allocated node(s): student-caas-n01
+CPU model: AMD EPYC 7763 64-Core Processor
+Fixed N: 1000000000
+Hybrid configurations: 1x1 2x2 3x3 4x4
+Total workers: 1 4 9 16
+Segment size (odd candidates): 65536
+MPI workload method: Block-Cyclic
+Output method: buffered text writer
+Warm-up runs per configuration: 1
+Measured runs per configuration: 1
+Status: development pilot only

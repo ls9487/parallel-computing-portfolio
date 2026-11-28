@@ -1,0 +1,24 @@
+Experiment: Graph 4 formal hybrid-vs-MPI empirical speedup
+Job ID: 147715
+Date: Sat Sep 19 14:40:01 AEST 2026
+Allocated node(s): student-caas-n01
+CPU model: AMD EPYC 7763 64-Core Processor
+Compiler: gcc (GCC) 11.2.0
+C compiler flags: -O3 -std=c11 -Wall -Wextra -Wpedantic
+Hybrid extra compiler flag: -fopenmp
+Fixed N: 1000000000
+Fixed MPI processes: 4
+Hybrid threads per MPI process: 1 2 4 8
+Hybrid total workers: 4 8 16 32
+Physical CPU cores available to job: 16
+Hybrid 4x8: intentional oversubscription, 32 software threads on 16 physical cores
+Segment size (odd candidates): 65536
+MPI workload method: Block-Cyclic
+Output method: buffered text writer
+Warm-up runs per configuration: 1
+Measured runs per configuration: 6
+Execution-order control: cyclic rotation across 6 configurations
+Each configuration appears once in each execution position 1-6
+Empirical speedup baseline: serial overall wall-clock time at the same N
+Measured metric: overall wall-clock time
+Status: official Graph 4 evidence

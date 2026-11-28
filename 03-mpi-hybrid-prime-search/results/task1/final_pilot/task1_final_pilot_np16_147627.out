@@ -1,0 +1,116 @@
+===== FIT3143 Lab 2 Task 1 Final Overall-Time Pilot =====
+Job ID: 147627
+Date: Sat Sep 19 01:44:41 AEST 2026
+Allocated nodes: student-caas-n01
+MPI processes: 16
+CPUs per task: 1
+MPI processes per node: 16
+Purpose: locate an N range where final end-to-end runtime is >= 1 s
+
+===== Compile =====
+
+
+===== N=50000000 =====
+Prime search complete.
+N: 50000000
+MPI processes: 16
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 3001134
+Base-prime time (s): 0.000020
+Maximum parallel search time (s): 0.005352
+Maximum result collection time (s): 0.008146
+Prime file write time (s): 0.256112
+Overall time (s): 0.269662
+Output file: MPI_Primes.txt
+Output lines: 3001134
+First prime: 2
+Last prime: 49999991
+
+===== N=100000000 =====
+Prime search complete.
+N: 100000000
+MPI processes: 16
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 5761455
+Base-prime time (s): 0.000026
+Maximum parallel search time (s): 0.010511
+Maximum result collection time (s): 0.018194
+Prime file write time (s): 0.493792
+Overall time (s): 0.525986
+Output file: MPI_Primes.txt
+Output lines: 5761455
+First prime: 2
+Last prime: 99999989
+
+===== N=150000000 =====
+Prime search complete.
+N: 150000000
+MPI processes: 16
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 8444396
+Base-prime time (s): 0.000033
+Maximum parallel search time (s): 0.016053
+Maximum result collection time (s): 0.018216
+Prime file write time (s): 0.720380
+Overall time (s): 0.754073
+Output file: MPI_Primes.txt
+Output lines: 8444396
+First prime: 2
+Last prime: 149999957
+
+===== N=200000000 =====
+Prime search complete.
+N: 200000000
+MPI processes: 16
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 11078937
+Base-prime time (s): 0.000036
+Maximum parallel search time (s): 0.021795
+Maximum result collection time (s): 0.023975
+Prime file write time (s): 0.957325
+Overall time (s): 1.004037
+Output file: MPI_Primes.txt
+Output lines: 11078937
+First prime: 2
+Last prime: 199999991
+
+===== N=300000000 =====
+Prime search complete.
+N: 300000000
+MPI processes: 16
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 16252325
+Base-prime time (s): 0.000041
+Maximum parallel search time (s): 0.030568
+Maximum result collection time (s): 0.030429
+Prime file write time (s): 1.323405
+Overall time (s): 1.384626
+Output file: MPI_Primes.txt
+Output lines: 16252325
+First prime: 2
+Last prime: 299999977
+
+===== N=500000000 =====
+Prime search complete.
+N: 500000000
+MPI processes: 16
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 26355867
+Base-prime time (s): 0.000052
+Maximum parallel search time (s): 0.050590
+Maximum result collection time (s): 0.051133
+Prime file write time (s): 2.074380
+Overall time (s): 2.185383
+Output file: MPI_Primes.txt
+Output lines: 26355867
+First prime: 2
+Last prime: 499999993
+
+===== Pilot complete =====
+Use the reported 'Overall time (s)' values only to choose the formal N range.

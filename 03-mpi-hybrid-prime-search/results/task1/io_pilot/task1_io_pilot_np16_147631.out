@@ -1,0 +1,46 @@
+===== FIT3143 Lab 2 Task 1 Output-I/O Pilot =====
+Job ID: 147631
+Date: Sat Sep 19 01:54:15 AEST 2026
+Allocated nodes: student-caas-n01
+MPI processes: 16
+CPUs per task: 1
+Purpose: development-only comparison of fprintf output vs buffered text output
+This pilot is NOT final graph evidence.
+
+===== Compile both versions =====
+
+===== Fast-I/O correctness check: N=1000000 =====
+Prime search complete.
+N: 1000000
+MPI processes: 16
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 78498
+Base-prime time (s): 0.000006
+Maximum parallel search time (s): 0.000293
+Maximum result collection time (s): 0.000903
+Prime file write time (s): 0.037750
+Overall time (s): 0.038996
+Output file: MPI_Primes.txt
+Fast-I/O correctness: PASS
+
+
+===== Timing N=300000000 =====
+N=300000000 Version=Original-fprintf Run=1 Position=1 Write=1.380950s Overall=1.440078s
+N=300000000 Version=Buffered-fastio Run=1 Position=2 Write=0.704604s Overall=0.766588s
+N=300000000 Version=Buffered-fastio Run=2 Position=1 Write=0.657718s Overall=0.717329s
+N=300000000 Version=Original-fprintf Run=2 Position=2 Write=1.271369s Overall=1.340582s
+N=300000000 Version=Original-fprintf Run=3 Position=1 Write=1.265150s Overall=1.324575s
+N=300000000 Version=Buffered-fastio Run=3 Position=2 Write=0.665434s Overall=0.725234s
+
+===== Timing N=500000000 =====
+N=500000000 Version=Original-fprintf Run=1 Position=1 Write=2.108239s Overall=2.207073s
+N=500000000 Version=Buffered-fastio Run=1 Position=2 Write=0.959013s Overall=1.056565s
+N=500000000 Version=Buffered-fastio Run=2 Position=1 Write=1.020392s Overall=1.117029s
+N=500000000 Version=Original-fprintf Run=2 Position=2 Write=2.190350s Overall=2.288908s
+N=500000000 Version=Original-fprintf Run=3 Position=1 Write=2.482138s Overall=2.605809s
+N=500000000 Version=Buffered-fastio Run=3 Position=2 Write=1.318873s Overall=1.415792s
+
+===== Pilot complete =====
+CSV: task1_io_pilot_np16_147631.csv
+Do not use this pilot as a final graph. It only decides whether the output optimisation is worth keeping.

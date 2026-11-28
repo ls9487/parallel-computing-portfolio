@@ -1,0 +1,22 @@
+Experiment: Graph 5 formal OpenMP matched-worker scaling
+Job ID: 147720
+Date: Sat Sep 19 15:01:39 AEST 2026
+Allocated node(s): student-caas-n01
+CPU model: AMD EPYC 7763 64-Core Processor
+Compiler: gcc (GCC) 11.2.0
+Compiler flags: -O3 -std=c11 -Wall -Wextra -Wpedantic -fopenmp
+Fixed N: 1000000000
+OpenMP threads tested: 1 4 9 16
+Matched hybrid configurations: 1x1 2x2 3x3 4x4
+Matched total workers: 1 4 9 16
+Physical CPU cores allocated: 16
+Segment size (odd candidates): 65536
+Output method: buffered text writer
+OMP_DYNAMIC: FALSE
+OMP_PROC_BIND: FALSE
+Warm-up runs per configuration: 1
+Measured runs per configuration: 8
+Execution-order control: cyclic rotation across 4 thread counts
+Each thread count appears twice in each execution position 1-4
+Measured metric: overall wall-clock time
+Status: official Graph 5 evidence

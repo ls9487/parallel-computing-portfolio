@@ -1,0 +1,45 @@
+===== Task 1 Multi-Node CAAS Evidence =====
+Job ID: 147725
+Date: Sat Sep 19 15:28:46 AEST 2026
+Allocated nodes: student-caas-n[01-02]
+Node list:
+student-caas-n01
+student-caas-n02
+
+----- Placement proof: 32 MPI ranks across 2 nodes -----
+     16 student-caas-n01
+     16 student-caas-n02
+
+----- Correctness reference -----
+----- Multi-node correctness: N=1000000 -----
+Prime search complete.
+N: 1000000
+MPI processes: 32
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 78498
+Base-prime time (s): 0.000005
+Maximum parallel search time (s): 0.000334
+Maximum result collection time (s): 0.001022
+Prime file write time (s): 0.009347
+Overall time (s): 0.032732
+Output file: MPI_Primes.txt
+Task 1 multi-node correctness: PASS
+
+----- Multi-node performance demonstration: N=1000000000 -----
+Prime search complete.
+N: 1000000000
+MPI processes: 32
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 50847534
+Base-prime time (s): 0.000070
+Maximum parallel search time (s): 0.071858
+Maximum result collection time (s): 0.392719
+Prime file write time (s): 1.636254
+Overall time (s): 2.091312
+Output file: MPI_Primes.txt
+
+===== Task 1 multi-node evidence complete =====
+CSV: task1_multinode_evidence_147725.csv
+Metadata: task1_multinode_metadata_147725.txt

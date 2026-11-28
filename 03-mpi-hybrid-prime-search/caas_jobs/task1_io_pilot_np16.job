@@ -1,0 +1,97 @@
+#!/bin/bash
+#SBATCH --job-name=t1_io_pilot_np16
+#SBATCH --time=00:10:00
+#SBATCH --mem=8G
+#SBATCH --ntasks=16
+#SBATCH --cpus-per-task=1
+#SBATCH --ntasks-per-node=16
+#SBATCH --partition=defq
+#SBATCH --output=task1_io_pilot_np16_%j.out
+#SBATCH --error=task1_io_pilot_np16_%j.err
+
+set -euo pipefail
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+
+CSV="task1_io_pilot_np16_${SLURM_JOB_ID}.csv"
+echo "N,Version,Run,Execution Position,Prime File Write Time (s),Overall Time (s)" > "${CSV}"
+
+echo "===== FIT3143 Lab 2 Task 1 Output-I/O Pilot ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Allocated nodes: ${SLURM_JOB_NODELIST}"
+echo "MPI processes: ${SLURM_NTASKS}"
+echo "CPUs per task: ${SLURM_CPUS_PER_TASK}"
+echo "Purpose: development-only comparison of fprintf output vs buffered text output"
+echo "This pilot is NOT final graph evidence."
+echo
+
+echo "===== Compile both versions ====="
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic task1.c -lm -o task1_original
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic task1_fastio_experiment.c -lm -o task1_fastio
+
+echo
+echo "===== Fast-I/O correctness check: N=1000000 ====="
+srun --ntasks=16 ./task1_fastio 1000000
+LINES=$(wc -l < MPI_Primes.txt)
+if [ "${LINES}" -ne 78498 ]; then
+    echo "ERROR: fast-I/O output line count is ${LINES}; expected 78498."
+    exit 1
+fi
+sort -n -c MPI_Primes.txt
+echo "Fast-I/O correctness: PASS"
+echo
+
+extract_value() {
+    local label="$1"
+    local data="$2"
+    printf '%s\n' "${data}" | awk -F': ' -v key="${label}" '$1 == key {print $2; exit}'
+}
+
+run_version() {
+    local N="$1"
+    local VERSION="$2"
+    local RUN="$3"
+    local POSITION="$4"
+    local EXE
+    local OUTPUT
+    local WRITE_TIME
+    local OVERALL_TIME
+
+    if [ "${VERSION}" = "Original-fprintf" ]; then
+        EXE="./task1_original"
+    else
+        EXE="./task1_fastio"
+    fi
+
+    OUTPUT=$(srun --ntasks=16 "${EXE}" "${N}")
+    WRITE_TIME=$(extract_value "Prime file write time (s)" "${OUTPUT}")
+    OVERALL_TIME=$(extract_value "Overall time (s)" "${OUTPUT}")
+
+    echo "${N},${VERSION},${RUN},${POSITION},${WRITE_TIME},${OVERALL_TIME}" >> "${CSV}"
+    echo "N=${N} Version=${VERSION} Run=${RUN} Position=${POSITION} Write=${WRITE_TIME}s Overall=${OVERALL_TIME}s"
+}
+
+# Two representative final-code sizes. Three paired runs, with execution order
+# alternated to reduce a simple first/second-run bias.
+N_VALUES=(300000000 500000000)
+
+for N in "${N_VALUES[@]}"; do
+    echo
+    echo "===== Timing N=${N} ====="
+
+    run_version "${N}" "Original-fprintf" 1 1
+    run_version "${N}" "Buffered-fastio" 1 2
+
+    run_version "${N}" "Buffered-fastio" 2 1
+    run_version "${N}" "Original-fprintf" 2 2
+
+    run_version "${N}" "Original-fprintf" 3 1
+    run_version "${N}" "Buffered-fastio" 3 2
+
+done
+
+echo
+echo "===== Pilot complete ====="
+echo "CSV: ${CSV}"
+echo "Do not use this pilot as a final graph. It only decides whether the output optimisation is worth keeping."

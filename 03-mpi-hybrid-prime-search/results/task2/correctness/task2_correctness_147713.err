@@ -1,0 +1,4 @@
+awk: cmd. line:1: /Model name/ {gsub(/^[ \t]+/, \"\", $2); print $2; exit}
+awk: cmd. line:1:                               ^ backslash not last character on line
+awk: cmd. line:1: /Model name/ {gsub(/^[ \t]+/, \"\", $2); print $2; exit}
+awk: cmd. line:1:                               ^ syntax error

@@ -1,0 +1,17 @@
+Experiment: Task 2 / Graph 4 development pilot
+Job ID: 147714
+Date: Sat Sep 19 14:26:31 AEST 2026
+Allocated node(s): student-caas-n01
+CPU model: AMD EPYC 7763 64-Core Processor
+Compiler: gcc (GCC) 11.2.0
+Fixed N: 1000000000
+Fixed MPI processes: 4
+Threads per MPI process tested: 1 2 4 8
+Physical CPU cores allocated: 16
+4 x 8 configuration: intentional thread oversubscription (32 software threads on 16 allocated CPU cores)
+Segment size (odd candidates): 65536
+MPI workload method: Block-Cyclic
+Output method: buffered text writer
+Warm-up runs per configuration: 1
+Measured runs per configuration: 1
+Status: development pilot only; not final graph evidence

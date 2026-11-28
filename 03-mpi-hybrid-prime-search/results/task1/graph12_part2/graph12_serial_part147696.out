@@ -1,0 +1,79 @@
+===== Graph 1/2 Formal Serial Baseline - Part 2 =====
+Job ID: 147696
+Node(s): student-caas-n01
+CPUs per task: 1
+
+
+----- N=800000000 warm-up -----
+N=800000000 Run=1 Overall=2.919501s PrimeCount=41146179
+N=800000000 Run=2 Overall=3.717883s PrimeCount=41146179
+N=800000000 Run=3 Overall=3.012402s PrimeCount=41146179
+N=800000000 Run=4 Overall=2.896304s PrimeCount=41146179
+N=800000000 Run=5 Overall=2.958491s PrimeCount=41146179
+
+----- N=820000000 warm-up -----
+N=820000000 Run=1 Overall=3.411670s PrimeCount=42121502
+N=820000000 Run=2 Overall=3.029290s PrimeCount=42121502
+N=820000000 Run=3 Overall=3.018460s PrimeCount=42121502
+N=820000000 Run=4 Overall=3.403914s PrimeCount=42121502
+N=820000000 Run=5 Overall=3.221440s PrimeCount=42121502
+
+----- N=840000000 warm-up -----
+N=840000000 Run=1 Overall=4.029053s PrimeCount=43095410
+N=840000000 Run=2 Overall=3.329706s PrimeCount=43095410
+N=840000000 Run=3 Overall=3.586062s PrimeCount=43095410
+N=840000000 Run=4 Overall=3.356702s PrimeCount=43095410
+N=840000000 Run=5 Overall=3.124571s PrimeCount=43095410
+
+----- N=860000000 warm-up -----
+N=860000000 Run=1 Overall=3.212525s PrimeCount=44067840
+N=860000000 Run=2 Overall=3.113527s PrimeCount=44067840
+N=860000000 Run=3 Overall=3.187272s PrimeCount=44067840
+N=860000000 Run=4 Overall=3.662986s PrimeCount=44067840
+N=860000000 Run=5 Overall=3.357369s PrimeCount=44067840
+
+----- N=880000000 warm-up -----
+N=880000000 Run=1 Overall=3.203458s PrimeCount=45039361
+N=880000000 Run=2 Overall=3.319114s PrimeCount=45039361
+N=880000000 Run=3 Overall=3.172361s PrimeCount=45039361
+N=880000000 Run=4 Overall=3.178389s PrimeCount=45039361
+N=880000000 Run=5 Overall=3.293885s PrimeCount=45039361
+
+----- N=900000000 warm-up -----
+N=900000000 Run=1 Overall=3.679373s PrimeCount=46009215
+N=900000000 Run=2 Overall=3.446206s PrimeCount=46009215
+N=900000000 Run=3 Overall=3.280356s PrimeCount=46009215
+N=900000000 Run=4 Overall=3.723445s PrimeCount=46009215
+N=900000000 Run=5 Overall=3.589017s PrimeCount=46009215
+
+----- N=920000000 warm-up -----
+N=920000000 Run=1 Overall=3.393516s PrimeCount=46979583
+N=920000000 Run=2 Overall=3.334245s PrimeCount=46979583
+N=920000000 Run=3 Overall=3.336550s PrimeCount=46979583
+N=920000000 Run=4 Overall=3.365189s PrimeCount=46979583
+N=920000000 Run=5 Overall=4.218598s PrimeCount=46979583
+
+----- N=940000000 warm-up -----
+N=940000000 Run=1 Overall=3.846835s PrimeCount=47947424
+N=940000000 Run=2 Overall=3.489748s PrimeCount=47947424
+N=940000000 Run=3 Overall=3.493199s PrimeCount=47947424
+N=940000000 Run=4 Overall=3.378375s PrimeCount=47947424
+N=940000000 Run=5 Overall=3.392253s PrimeCount=47947424
+
+----- N=960000000 warm-up -----
+N=960000000 Run=1 Overall=3.541426s PrimeCount=48915316
+N=960000000 Run=2 Overall=3.606088s PrimeCount=48915316
+N=960000000 Run=3 Overall=3.498326s PrimeCount=48915316
+N=960000000 Run=4 Overall=3.632435s PrimeCount=48915316
+N=960000000 Run=5 Overall=3.518611s PrimeCount=48915316
+
+----- N=980000000 warm-up -----
+N=980000000 Run=1 Overall=4.352463s PrimeCount=49881580
+N=980000000 Run=2 Overall=4.039355s PrimeCount=49881580
+N=980000000 Run=3 Overall=3.837107s PrimeCount=49881580
+N=980000000 Run=4 Overall=4.450337s PrimeCount=49881580
+N=980000000 Run=5 Overall=3.644605s PrimeCount=49881580
+
+===== Serial Part 2 complete =====
+Raw CSV: graph12_serial_part2_raw_147696.csv
+Metadata: graph12_serial_part2_metadata_147696.txt

@@ -1,0 +1,24 @@
+===== Graph 5 Hybrid Pilot =====
+Job ID: 147716
+Date: Sat Sep 19 14:51:31 AEST 2026
+Node(s): student-caas-n01
+Fixed N: 1000000000
+Hybrid configurations: 1x1 2x2 3x3 4x4
+Status: development pilot only
+
+
+----- Hybrid 1 MPI x 1 threads (1 total workers) -----
+Hybrid 1x1: Overall=3.297137s PrimeCount=50847534
+
+----- Hybrid 2 MPI x 2 threads (4 total workers) -----
+Hybrid 2x2: Overall=2.410024s PrimeCount=50847534
+
+----- Hybrid 3 MPI x 3 threads (9 total workers) -----
+Hybrid 3x3: Overall=2.286029s PrimeCount=50847534
+
+----- Hybrid 4 MPI x 4 threads (16 total workers) -----
+Hybrid 4x4: Overall=2.042910s PrimeCount=50847534
+
+===== Graph 5 hybrid pilot complete =====
+Raw CSV: graph5_hybrid_pilot_147716.csv
+Metadata: graph5_hybrid_pilot_metadata_147716.txt

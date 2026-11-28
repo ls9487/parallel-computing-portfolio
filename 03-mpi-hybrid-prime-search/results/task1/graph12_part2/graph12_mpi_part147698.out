@@ -1,0 +1,79 @@
+===== Graph 1/2 Formal Open MPI - Part 2 =====
+Job ID: 147698
+Node(s): student-caas-n01
+MPI processes: 16
+
+
+----- N=800000000 warm-up -----
+N=800000000 Run=1 Overall=2.020849s PrimeCount=41146179
+N=800000000 Run=2 Overall=1.798180s PrimeCount=41146179
+N=800000000 Run=3 Overall=1.687778s PrimeCount=41146179
+N=800000000 Run=4 Overall=1.740821s PrimeCount=41146179
+N=800000000 Run=5 Overall=2.418282s PrimeCount=41146179
+
+----- N=820000000 warm-up -----
+N=820000000 Run=1 Overall=1.838228s PrimeCount=42121502
+N=820000000 Run=2 Overall=1.988189s PrimeCount=42121502
+N=820000000 Run=3 Overall=2.628774s PrimeCount=42121502
+N=820000000 Run=4 Overall=1.772905s PrimeCount=42121502
+N=820000000 Run=5 Overall=1.683911s PrimeCount=42121502
+
+----- N=840000000 warm-up -----
+N=840000000 Run=1 Overall=1.880308s PrimeCount=43095410
+N=840000000 Run=2 Overall=1.764235s PrimeCount=43095410
+N=840000000 Run=3 Overall=1.821146s PrimeCount=43095410
+N=840000000 Run=4 Overall=2.796495s PrimeCount=43095410
+N=840000000 Run=5 Overall=1.857259s PrimeCount=43095410
+
+----- N=860000000 warm-up -----
+N=860000000 Run=1 Overall=1.762425s PrimeCount=44067840
+N=860000000 Run=2 Overall=1.789287s PrimeCount=44067840
+N=860000000 Run=3 Overall=1.913043s PrimeCount=44067840
+N=860000000 Run=4 Overall=1.860271s PrimeCount=44067840
+N=860000000 Run=5 Overall=1.882608s PrimeCount=44067840
+
+----- N=880000000 warm-up -----
+N=880000000 Run=1 Overall=1.781696s PrimeCount=45039361
+N=880000000 Run=2 Overall=1.783685s PrimeCount=45039361
+N=880000000 Run=3 Overall=1.794966s PrimeCount=45039361
+N=880000000 Run=4 Overall=2.000872s PrimeCount=45039361
+N=880000000 Run=5 Overall=1.908262s PrimeCount=45039361
+
+----- N=900000000 warm-up -----
+N=900000000 Run=1 Overall=1.940781s PrimeCount=46009215
+N=900000000 Run=2 Overall=1.885397s PrimeCount=46009215
+N=900000000 Run=3 Overall=1.837781s PrimeCount=46009215
+N=900000000 Run=4 Overall=2.075160s PrimeCount=46009215
+N=900000000 Run=5 Overall=2.213647s PrimeCount=46009215
+
+----- N=920000000 warm-up -----
+N=920000000 Run=1 Overall=2.179375s PrimeCount=46979583
+N=920000000 Run=2 Overall=1.868351s PrimeCount=46979583
+N=920000000 Run=3 Overall=1.856246s PrimeCount=46979583
+N=920000000 Run=4 Overall=1.856458s PrimeCount=46979583
+N=920000000 Run=5 Overall=1.931755s PrimeCount=46979583
+
+----- N=940000000 warm-up -----
+N=940000000 Run=1 Overall=3.110290s PrimeCount=47947424
+N=940000000 Run=2 Overall=2.399849s PrimeCount=47947424
+N=940000000 Run=3 Overall=1.948179s PrimeCount=47947424
+N=940000000 Run=4 Overall=2.170449s PrimeCount=47947424
+N=940000000 Run=5 Overall=2.061055s PrimeCount=47947424
+
+----- N=960000000 warm-up -----
+N=960000000 Run=1 Overall=1.968611s PrimeCount=48915316
+N=960000000 Run=2 Overall=2.333863s PrimeCount=48915316
+N=960000000 Run=3 Overall=2.322724s PrimeCount=48915316
+N=960000000 Run=4 Overall=2.199546s PrimeCount=48915316
+N=960000000 Run=5 Overall=2.321189s PrimeCount=48915316
+
+----- N=980000000 warm-up -----
+N=980000000 Run=1 Overall=2.412044s PrimeCount=49881580
+N=980000000 Run=2 Overall=2.016616s PrimeCount=49881580
+N=980000000 Run=3 Overall=2.155080s PrimeCount=49881580
+N=980000000 Run=4 Overall=2.935033s PrimeCount=49881580
+N=980000000 Run=5 Overall=2.240908s PrimeCount=49881580
+
+===== MPI Part 2 complete =====
+Raw CSV: graph12_mpi_part2_raw_147698.csv
+Metadata: graph12_mpi_part2_metadata_147698.txt

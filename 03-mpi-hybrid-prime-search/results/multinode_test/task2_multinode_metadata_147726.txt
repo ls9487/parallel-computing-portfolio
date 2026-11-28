@@ -1,0 +1,15 @@
+Experiment: Task 2 supplementary multi-node CAAS evidence
+Job ID: 147726
+Date: Sat Sep 19 15:28:54 AEST 2026
+Allocated nodes: student-caas-n[01-02]
+MPI processes: 8
+MPI processes per node: 4
+OpenMP threads per MPI process: 4
+Total software workers: 32
+Total allocated CPU cores: 32
+Workload method: MPI Block-Cyclic + intra-rank OpenMP
+Segment size (odd candidates): 65536
+Output method: buffered text writer
+Correctness N: 1000000
+Performance demonstration N: 1000000000
+Status: supplementary multi-node evidence; not a required graph dataset

@@ -1,0 +1,190 @@
+===== FIT3143 Lab 2 Task 1 Pilot =====
+Job ID: 147601
+Date: Sat Sep 19 00:24:20 AEST 2026
+Allocated nodes: student-caas-n01
+MPI processes: 4
+CPUs per task: 1
+Nodes used:
+student-caas-n01
+
+===== Compile =====
+
+===== Pilot runs =====
+
+----- N=500000000, Method=0 (Contiguous) -----
+Prime search experiment complete.
+N: 500000000
+MPI processes: 4
+Segment size (odd candidates): 65536
+Workload method: Contiguous
+Prime count: 26355867
+Base-prime time (s): 0.000044
+Experiment overall time (s): 0.102012
+Minimum rank compute time (s): 0.083322
+Mean rank compute time (s): 0.090252
+Maximum rank compute time (s): 0.095137
+Compute imbalance ratio (max/mean): 1.054129
+Compute-time CV (%): 4.904565
+
+Per-rank workload evidence:
+Rank,Odd Candidates,Local Primes,Compute Time (s)
+0,62500000,7110141,0.083321955
+1,62500000,6569176,0.089793248
+2,62500000,6392436,0.092756185
+3,62499999,6284113,0.095137482
+
+----- N=500000000, Method=1 (Block-Cyclic) -----
+Prime search experiment complete.
+N: 500000000
+MPI processes: 4
+Segment size (odd candidates): 65536
+Workload method: Block-Cyclic
+Prime count: 26355867
+Base-prime time (s): 0.000044
+Experiment overall time (s): 0.092361
+Minimum rank compute time (s): 0.090243
+Mean rank compute time (s): 0.090320
+Maximum rank compute time (s): 0.090415
+Compute imbalance ratio (max/mean): 1.001048
+Compute-time CV (%): 0.070465
+
+Per-rank workload evidence:
+Rank,Odd Candidates,Local Primes,Compute Time (s)
+0,62521344,6593103,0.090334821
+1,62521344,6590418,0.090288814
+2,62501503,6588619,0.090242517
+3,62455808,6583726,0.090414903
+
+----- N=1000000000, Method=0 (Contiguous) -----
+Prime search experiment complete.
+N: 1000000000
+MPI processes: 4
+Segment size (odd candidates): 65536
+Workload method: Contiguous
+Prime count: 50847534
+Base-prime time (s): 0.000063
+Experiment overall time (s): 0.204401
+Minimum rank compute time (s): 0.175240
+Mean rank compute time (s): 0.190735
+Maximum rank compute time (s): 0.202686
+Compute imbalance ratio (max/mean): 1.062656
+Compute-time CV (%): 5.303574
+
+Per-rank workload evidence:
+Rank,Odd Candidates,Local Primes,Compute Time (s)
+0,125000000,13679317,0.175240166
+1,125000000,12676549,0.189336663
+2,125000000,12347314,0.195678672
+3,124999999,12144353,0.202686238
+
+----- N=1000000000, Method=1 (Block-Cyclic) -----
+Prime search experiment complete.
+N: 1000000000
+MPI processes: 4
+Segment size (odd candidates): 65536
+Workload method: Block-Cyclic
+Prime count: 50847534
+Base-prime time (s): 0.000062
+Experiment overall time (s): 0.192300
+Minimum rank compute time (s): 0.190246
+Mean rank compute time (s): 0.190415
+Maximum rank compute time (s): 0.190594
+Compute imbalance ratio (max/mean): 1.000942
+Compute-time CV (%): 0.070909
+
+Per-rank workload evidence:
+Rank,Odd Candidates,Local Primes,Compute Time (s)
+0,125042688,12716936,0.190246161
+1,125003007,12711132,0.190487527
+2,124977152,12710097,0.190330620
+3,124977152,12709368,0.190593987
+
+----- N=1500000000, Method=0 (Contiguous) -----
+Prime search experiment complete.
+N: 1500000000
+MPI processes: 4
+Segment size (odd candidates): 65536
+Workload method: Contiguous
+Prime count: 74726528
+Base-prime time (s): 0.000078
+Experiment overall time (s): 0.314854
+Minimum rank compute time (s): 0.270414
+Mean rank compute time (s): 0.296049
+Maximum rank compute time (s): 0.313147
+Compute imbalance ratio (max/mean): 1.057754
+Compute-time CV (%): 5.489800
+
+Per-rank workload evidence:
+Rank,Odd Candidates,Local Primes,Compute Time (s)
+0,187500000,20071753,0.270414308
+1,187500000,18631427,0.294373213
+2,187500000,18159197,0.306261148
+3,187499999,17864150,0.313146964
+
+----- N=1500000000, Method=1 (Block-Cyclic) -----
+Prime search experiment complete.
+N: 1500000000
+MPI processes: 4
+Segment size (odd candidates): 65536
+Workload method: Block-Cyclic
+Prime count: 74726528
+Base-prime time (s): 0.000080
+Experiment overall time (s): 0.298304
+Minimum rank compute time (s): 0.294528
+Mean rank compute time (s): 0.295724
+Maximum rank compute time (s): 0.296604
+Compute imbalance ratio (max/mean): 1.002975
+Compute-time CV (%): 0.285252
+
+Per-rank workload evidence:
+Rank,Odd Candidates,Local Primes,Compute Time (s)
+0,187504511,18681204,0.296426031
+1,187498496,18680060,0.296604027
+2,187498496,18680976,0.294527565
+3,187498496,18684287,0.295339779
+
+----- N=2000000000, Method=0 (Contiguous) -----
+Prime search experiment complete.
+N: 2000000000
+MPI processes: 4
+Segment size (odd candidates): 65536
+Workload method: Contiguous
+Prime count: 98222287
+Base-prime time (s): 0.000086
+Experiment overall time (s): 0.432615
+Minimum rank compute time (s): 0.369096
+Mean rank compute time (s): 0.404739
+Maximum rank compute time (s): 0.430886
+Compute imbalance ratio (max/mean): 1.064602
+Compute-time CV (%): 5.673910
+
+Per-rank workload evidence:
+Rank,Odd Candidates,Local Primes,Compute Time (s)
+0,250000000,26355866,0.369095664
+1,250000000,24491667,0.402063206
+2,250000000,23878995,0.416912664
+3,249999999,23495758,0.430886219
+
+----- N=2000000000, Method=1 (Block-Cyclic) -----
+Prime search experiment complete.
+N: 2000000000
+MPI processes: 4
+Segment size (odd candidates): 65536
+Workload method: Block-Cyclic
+Prime count: 98222287
+Base-prime time (s): 0.000094
+Experiment overall time (s): 0.413305
+Minimum rank compute time (s): 0.404613
+Mean rank compute time (s): 0.405326
+Maximum rank compute time (s): 0.406924
+Compute imbalance ratio (max/mean): 1.003944
+Compute-time CV (%): 0.229480
+
+Per-rank workload evidence:
+Rank,Odd Candidates,Local Primes,Compute Time (s)
+0,250019840,24557501,0.404612922
+1,250019840,24554952,0.404934599
+2,250006015,24552694,0.406924278
+3,249954304,24557139,0.404831534
+
+===== Pilot complete =====

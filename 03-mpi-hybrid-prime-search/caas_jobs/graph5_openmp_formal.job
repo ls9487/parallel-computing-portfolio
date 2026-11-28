@@ -1,0 +1,111 @@
+#!/bin/bash
+#SBATCH --job-name=g5_openmp
+#SBATCH --time=00:10:00
+#SBATCH --mem=8G
+#SBATCH --nodes=1
+#SBATCH --nodelist=student-caas-n01
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --partition=defq
+#SBATCH --output=graph5_openmp_formal_%j.out
+#SBATCH --error=graph5_openmp_formal_%j.err
+
+set -euo pipefail
+
+N=1000000000
+MEASURED_RUNS=8
+THREADS=(1 4 9 16)
+
+RAW_FILE="graph5_openmp_raw_${SLURM_JOB_ID}.csv"
+META_FILE="graph5_openmp_metadata_${SLURM_JOB_ID}.txt"
+
+export OMP_DYNAMIC=FALSE
+export OMP_PROC_BIND=FALSE
+
+echo "===== Graph 5 Formal OpenMP Matched-Worker Scaling ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "Fixed N: ${N}"
+echo "OpenMP threads: ${THREADS[*]}"
+echo
+
+gcc -O3 -std=c11 -Wall -Wextra -Wpedantic -fopenmp \
+    openmp_segmented_sieve_fastio.c -lm -o openmp_segmented_sieve
+
+echo "n,Run,Execution Position,OpenMP Threads,Prime Count,Search Time (s),File Write Time (s),Overall Time (s)" > "${RAW_FILE}"
+
+{
+    echo "Experiment: Graph 5 formal OpenMP matched-worker scaling"
+    echo "Job ID: ${SLURM_JOB_ID}"
+    echo "Date: $(date)"
+    echo "Allocated node(s): ${SLURM_JOB_NODELIST}"
+    echo "CPU model: $(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -n 1)"
+    echo "Compiler: $(gcc --version | head -n 1)"
+    echo "Compiler flags: -O3 -std=c11 -Wall -Wextra -Wpedantic -fopenmp"
+    echo "Fixed N: ${N}"
+    echo "OpenMP threads tested: 1 4 9 16"
+    echo "Matched hybrid configurations: 1x1 2x2 3x3 4x4"
+    echo "Matched total workers: 1 4 9 16"
+    echo "Physical CPU cores allocated: 16"
+    echo "Segment size (odd candidates): 65536"
+    echo "Output method: buffered text writer"
+    echo "OMP_DYNAMIC: FALSE"
+    echo "OMP_PROC_BIND: FALSE"
+    echo "Warm-up runs per configuration: 1"
+    echo "Measured runs per configuration: ${MEASURED_RUNS}"
+    echo "Execution-order control: cyclic rotation across 4 thread counts"
+    echo "Each thread count appears twice in each execution position 1-4"
+    echo "Measured metric: overall wall-clock time"
+    echo "Status: official Graph 5 evidence"
+} > "${META_FILE}"
+
+extract_value() {
+    local label="$1"
+    local data="$2"
+    printf '%s\n' "${data}" | awk -F': ' -v key="${label}" '$1 == key {print $2; exit}'
+}
+
+run_openmp() {
+    local t="$1"
+    OMP_NUM_THREADS="${t}" srun --nodes=1 --ntasks=1 --cpus-per-task="${t}" \
+        ./openmp_segmented_sieve "${N}"
+}
+
+echo "===== Warm-ups ====="
+for T in "${THREADS[@]}"; do
+    echo "Warm-up: ${T} threads"
+    run_openmp "${T}" > /dev/null
+    rm -f OpenMP_Primes.txt
+done
+
+COUNT=${#THREADS[@]}
+
+for RUN in $(seq 1 "${MEASURED_RUNS}"); do
+    OFFSET=$(((RUN - 1) % COUNT))
+    echo
+    echo "===== Measured round ${RUN} ====="
+
+    for POS_ZERO in $(seq 0 $((COUNT - 1))); do
+        INDEX=$(((POS_ZERO + OFFSET) % COUNT))
+        T=${THREADS[$INDEX]}
+        POSITION=$((POS_ZERO + 1))
+
+        OUTPUT=$(run_openmp "${T}")
+
+        PRIME_COUNT=$(extract_value "Prime count" "${OUTPUT}")
+        SEARCH_TIME=$(extract_value "Parallel segmented search time (s)" "${OUTPUT}")
+        WRITE_TIME=$(extract_value "Prime file write time (s)" "${OUTPUT}")
+        OVERALL_TIME=$(extract_value "Overall time (s)" "${OUTPUT}")
+
+        echo "${N},${RUN},${POSITION},${T},${PRIME_COUNT},${SEARCH_TIME},${WRITE_TIME},${OVERALL_TIME}" >> "${RAW_FILE}"
+        echo "Run=${RUN} Position=${POSITION} OpenMPThreads=${T} Overall=${OVERALL_TIME}s"
+
+        rm -f OpenMP_Primes.txt
+    done
+done
+
+echo
+echo "===== Graph 5 OpenMP matched-worker scaling complete ====="
+echo "Raw CSV: ${RAW_FILE}"
+echo "Metadata: ${META_FILE}"

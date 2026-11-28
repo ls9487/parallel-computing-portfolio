@@ -1,0 +1,51 @@
+#!/bin/bash
+#SBATCH --job-name=t1_final_check_np4
+#SBATCH --time=00:05:00
+#SBATCH --mem=2G
+#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=1
+#SBATCH --ntasks-per-node=4
+#SBATCH --partition=defq
+#SBATCH --output=task1_final_check_np4_%j.out
+#SBATCH --error=task1_final_check_np4_%j.err
+
+set -euo pipefail
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+
+echo "===== FIT3143 Lab 2 Task 1 Final Correctness Check ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Nodes: ${SLURM_JOB_NODELIST}"
+echo "MPI processes: ${SLURM_NTASKS}"
+echo "CPUs per task: ${SLURM_CPUS_PER_TASK}"
+echo
+
+echo "===== Compile ====="
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic task1.c -lm -o task1
+echo
+
+echo "===== Run: N=1000000, 4 MPI processes ====="
+srun --ntasks=4 ./task1 1000000
+echo
+
+echo "===== Verify output ====="
+PRIME_LINES=$(wc -l < MPI_Primes.txt)
+echo "Lines in MPI_Primes.txt: ${PRIME_LINES}"
+
+if [ "${PRIME_LINES}" -ne 78498 ]; then
+    echo "ERROR: expected 78498 primes."
+    exit 1
+fi
+
+sort -n -c MPI_Primes.txt
+echo "Sorted-order check: PASS"
+
+echo "First 10 primes:"
+head -n 10 MPI_Primes.txt
+
+echo "Last 10 primes:"
+tail -n 10 MPI_Primes.txt
+
+echo
+echo "Correctness check: PASS"

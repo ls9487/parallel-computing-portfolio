@@ -1,0 +1,6 @@
+Implementation,MPI Processes,Threads Per Process,Total Workers,Prime Count,Search Time (s),Collection Time (s),File Write Time (s),Overall Time (s)
+Open MPI,4,1,4,50847534,0.367073,0.086561,2.022522,2.470482
+Hybrid,4,1,4,50847534,0.387265,0.087975,1.884891,2.358623
+Hybrid,4,2,8,50847534,0.223516,0.092284,1.818426,2.123198
+Hybrid,4,4,16,50847534,0.136445,0.057829,1.784296,1.977100
+Hybrid,4,8,32,50847534,0.183271,0.122606,1.869520,2.133710

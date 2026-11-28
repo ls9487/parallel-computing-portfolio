@@ -1,0 +1,20 @@
+Experiment: Graph 3 formal OpenMP worker scaling
+Job ID: 147710
+Date: Sat Sep 19 13:56:21 AEST 2026
+Allocated node(s): student-caas-n01
+CPU model: AMD EPYC 7763 64-Core Processor
+Compiler: gcc (GCC) 11.2.0
+Compiler flags: -O3 -std=c11 -Wall -Wextra -Wpedantic -fopenmp
+Fixed N: 1000000000
+Physical CPU cores allocated: 16
+OpenMP threads tested: 1 2 4 8 16 32
+Oversubscription point: 32 threads on 16 allocated CPU cores
+OMP_DYNAMIC: FALSE
+OMP_PROC_BIND: FALSE
+Segment size (odd candidates): 65536
+Output method: buffered text writer
+Warm-up runs per worker count: 1
+Measured runs per worker count: 6
+Execution-order control: cyclic rotation; each worker count appears once in each execution position
+Measured metric: overall wall-clock time
+Status: official Graph 3 evidence

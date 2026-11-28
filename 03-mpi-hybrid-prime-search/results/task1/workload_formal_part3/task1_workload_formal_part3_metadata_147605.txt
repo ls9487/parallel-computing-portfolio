@@ -1,0 +1,17 @@
+Experiment: Formal MPI workload-distribution comparison
+Part: 3 of 3
+Job ID: 147605
+Date: Sat Sep 19 00:47:28 AEST 2026
+Allocated nodes: student-caas-n01
+MPI processes: 4
+CPUs per task: 1
+MPI processes per node: 4
+Segment size (odd candidates): 65536
+Measured runs per configuration: 5
+Warm-up runs per configuration: 1
+Methods: Contiguous; Block-Cyclic
+Execution-order control: method order alternates by global N index and run number
+Overall formal N range: 6000000000 to 11800000000
+Overall N step: 200000000
+Overall number of N values: 30
+This part N values: 10000000000 10200000000 10400000000 10600000000 10800000000 11000000000 11200000000 11400000000 11600000000 11800000000

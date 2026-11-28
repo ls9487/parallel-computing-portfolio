@@ -1,0 +1,68 @@
+===== Graph 4 Formal Experiment =====
+Job ID: 147715
+Date: Sat Sep 19 14:40:00 AEST 2026
+Node(s): student-caas-n01
+Fixed N: 1000000000
+Fixed MPI processes for MPI/hybrid: 4
+Hybrid threads per process: 1 2 4 8
+Physical CPU cores available to job: 16
+
+===== Warm-ups =====
+Warm-up: serial
+Warm-up: mpi
+Warm-up: h1
+Warm-up: h2
+Warm-up: h4
+Warm-up: h8
+
+===== Measured round 1 =====
+Run=1 Position=1 Config=serial Overall=3.803767s PrimeCount=50847534
+Run=1 Position=2 Config=mpi Overall=2.369386s PrimeCount=50847534
+Run=1 Position=3 Config=h1 Overall=2.442943s PrimeCount=50847534
+Run=1 Position=4 Config=h2 Overall=2.150582s PrimeCount=50847534
+Run=1 Position=5 Config=h4 Overall=2.111316s PrimeCount=50847534
+Run=1 Position=6 Config=h8 Overall=2.074480s PrimeCount=50847534
+
+===== Measured round 2 =====
+Run=2 Position=1 Config=mpi Overall=2.301790s PrimeCount=50847534
+Run=2 Position=2 Config=h1 Overall=2.310913s PrimeCount=50847534
+Run=2 Position=3 Config=h2 Overall=2.133029s PrimeCount=50847534
+Run=2 Position=4 Config=h4 Overall=2.057122s PrimeCount=50847534
+Run=2 Position=5 Config=h8 Overall=2.094042s PrimeCount=50847534
+Run=2 Position=6 Config=serial Overall=3.655034s PrimeCount=50847534
+
+===== Measured round 3 =====
+Run=3 Position=1 Config=h1 Overall=2.577520s PrimeCount=50847534
+Run=3 Position=2 Config=h2 Overall=2.146604s PrimeCount=50847534
+Run=3 Position=3 Config=h4 Overall=2.024650s PrimeCount=50847534
+Run=3 Position=4 Config=h8 Overall=2.065175s PrimeCount=50847534
+Run=3 Position=5 Config=serial Overall=3.804039s PrimeCount=50847534
+Run=3 Position=6 Config=mpi Overall=2.608583s PrimeCount=50847534
+
+===== Measured round 4 =====
+Run=4 Position=1 Config=h2 Overall=2.333603s PrimeCount=50847534
+Run=4 Position=2 Config=h4 Overall=2.023402s PrimeCount=50847534
+Run=4 Position=3 Config=h8 Overall=2.111605s PrimeCount=50847534
+Run=4 Position=4 Config=serial Overall=3.754472s PrimeCount=50847534
+Run=4 Position=5 Config=mpi Overall=2.279991s PrimeCount=50847534
+Run=4 Position=6 Config=h1 Overall=2.303056s PrimeCount=50847534
+
+===== Measured round 5 =====
+Run=5 Position=1 Config=h4 Overall=2.101880s PrimeCount=50847534
+Run=5 Position=2 Config=h8 Overall=2.109928s PrimeCount=50847534
+Run=5 Position=3 Config=serial Overall=3.746883s PrimeCount=50847534
+Run=5 Position=4 Config=mpi Overall=2.274965s PrimeCount=50847534
+Run=5 Position=5 Config=h1 Overall=2.298121s PrimeCount=50847534
+Run=5 Position=6 Config=h2 Overall=2.150592s PrimeCount=50847534
+
+===== Measured round 6 =====
+Run=6 Position=1 Config=h8 Overall=2.180496s PrimeCount=50847534
+Run=6 Position=2 Config=serial Overall=3.685807s PrimeCount=50847534
+Run=6 Position=3 Config=mpi Overall=2.319201s PrimeCount=50847534
+Run=6 Position=4 Config=h1 Overall=2.308619s PrimeCount=50847534
+Run=6 Position=5 Config=h2 Overall=2.131508s PrimeCount=50847534
+Run=6 Position=6 Config=h4 Overall=2.075132s PrimeCount=50847534
+
+===== Graph 4 formal experiment complete =====
+Raw CSV: graph4_raw_147715.csv
+Metadata: graph4_metadata_147715.txt

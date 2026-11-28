@@ -1,0 +1,51 @@
+===== Task 2 Hybrid Multi-Node CAAS Evidence =====
+Job ID: 147726
+Date: Sat Sep 19 15:28:53 AEST 2026
+Allocated nodes: student-caas-n[01-02]
+Node list:
+student-caas-n01
+student-caas-n02
+
+----- Placement proof: 8 MPI ranks across 2 nodes -----
+      4 student-caas-n01
+      4 student-caas-n02
+
+----- Correctness reference -----
+----- Multi-node hybrid correctness: N=1000000 -----
+Prime search complete.
+N: 1000000
+MPI processes: 8
+OpenMP threads per process: 4
+Total workers: 32
+MPI workload method: Block-Cyclic
+OpenMP rank-local distribution: Contiguous local block ordinals
+Segment size (odd candidates): 65536
+Prime count: 78498
+Base-prime time (s): 0.000004
+Maximum hybrid search time (s): 0.001015
+Maximum result collection time (s): 0.005733
+Prime file write time (s): 0.007237
+Overall time (s): 0.034538
+Output file: Hybrid_Primes.txt
+Task 2 multi-node correctness: PASS
+
+----- Multi-node hybrid performance demonstration: N=1000000000 -----
+Prime search complete.
+N: 1000000000
+MPI processes: 8
+OpenMP threads per process: 4
+Total workers: 32
+MPI workload method: Block-Cyclic
+OpenMP rank-local distribution: Contiguous local block ordinals
+Segment size (odd candidates): 65536
+Prime count: 50847534
+Base-prime time (s): 0.000066
+Maximum hybrid search time (s): 0.073776
+Maximum result collection time (s): 0.506257
+Prime file write time (s): 2.065916
+Overall time (s): 2.667013
+Output file: Hybrid_Primes.txt
+
+===== Task 2 multi-node evidence complete =====
+CSV: task2_multinode_evidence_147726.csv
+Metadata: task2_multinode_metadata_147726.txt

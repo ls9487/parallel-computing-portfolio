@@ -1,0 +1,48 @@
+#!/bin/bash
+#SBATCH --job-name=g3_omp32_pilot
+#SBATCH --time=00:05:00
+#SBATCH --mem=8G
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --partition=defq
+#SBATCH --output=graph3_openmp32_pilot_%j.out
+#SBATCH --error=graph3_openmp32_pilot_%j.err
+
+set -euo pipefail
+
+N=1000000000
+export OMP_NUM_THREADS=32
+export OMP_DYNAMIC=FALSE
+export OMP_PROC_BIND=FALSE
+
+echo "===== Graph 3 OpenMP oversubscription capability pilot ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "Allocated CPUs: ${SLURM_CPUS_PER_TASK}"
+echo "Requested OpenMP threads: ${OMP_NUM_THREADS}"
+echo "Fixed N: ${N}"
+echo "Purpose: test 32 software threads on 16 allocated CPU cores"
+echo "Status: development pilot only; not final graph evidence"
+echo
+
+gcc -O3 -std=c11 -Wall -Wextra -Wpedantic -fopenmp \
+    openmp_segmented_sieve_fastio.c -lm -o openmp_segmented_sieve
+
+echo "----- Warm-up -----"
+srun --ntasks=1 --cpus-per-task=16 ./openmp_segmented_sieve "${N}" > /dev/null
+rm -f OpenMP_Primes.txt
+
+for RUN in 1 2; do
+    echo
+    echo "----- Measured run ${RUN} -----"
+    srun --ntasks=1 --cpus-per-task=16 ./openmp_segmented_sieve "${N}"
+    LINES=$(wc -l < OpenMP_Primes.txt)
+    echo "Output lines: ${LINES}"
+    sort -n -c OpenMP_Primes.txt
+    echo "Sorted-order check: PASS"
+    rm -f OpenMP_Primes.txt
+done
+
+echo
+echo "===== OpenMP 32-thread oversubscription pilot complete ====="

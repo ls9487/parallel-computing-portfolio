@@ -1,0 +1,2 @@
+Implementation,n,MPI Processes,Nodes,Prime Count,Overall Time (s)
+Open MPI,1000000000,32,2,50847534,2.091312

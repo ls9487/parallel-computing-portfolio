@@ -1,0 +1,102 @@
+#!/bin/bash
+#SBATCH --job-name=t1_multinode
+#SBATCH --time=00:10:00
+#SBATCH --mem=8G
+#SBATCH --nodes=2
+#SBATCH --ntasks=32
+#SBATCH --ntasks-per-node=16
+#SBATCH --cpus-per-task=1
+#SBATCH --partition=defq
+#SBATCH --output=task1_multinode_%j.out
+#SBATCH --error=task1_multinode_%j.err
+
+set -euo pipefail
+
+CORRECTNESS_N=1000000
+PERFORMANCE_N=1000000000
+EXPECTED_CORRECTNESS_COUNT=78498
+
+CSV_FILE="task1_multinode_evidence_${SLURM_JOB_ID}.csv"
+META_FILE="task1_multinode_metadata_${SLURM_JOB_ID}.txt"
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+
+echo "===== Task 1 Multi-Node CAAS Evidence ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Allocated nodes: ${SLURM_JOB_NODELIST}"
+echo "Node list:"
+scontrol show hostnames "${SLURM_JOB_NODELIST}"
+echo
+
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic \
+    task1_fastio_final.c -lm -o task1_mpi
+
+gcc -O3 -std=c11 -Wall -Wextra -Wpedantic \
+    serial_segmented_sieve_fastio.c -lm -o serial_segmented_sieve
+
+{
+    echo "Experiment: Task 1 supplementary multi-node CAAS evidence"
+    echo "Job ID: ${SLURM_JOB_ID}"
+    echo "Date: $(date)"
+    echo "Allocated nodes: ${SLURM_JOB_NODELIST}"
+    echo "MPI processes: 32"
+    echo "MPI processes per node: 16"
+    echo "CPUs per MPI process: 1"
+    echo "Workload method: Block-Cyclic"
+    echo "Segment size (odd candidates): 65536"
+    echo "Output method: buffered text writer"
+    echo "Correctness N: ${CORRECTNESS_N}"
+    echo "Performance demonstration N: ${PERFORMANCE_N}"
+    echo "Status: supplementary multi-node evidence; not a required graph dataset"
+} > "${META_FILE}"
+
+echo "Implementation,n,MPI Processes,Nodes,Prime Count,Overall Time (s)" > "${CSV_FILE}"
+
+echo "----- Placement proof: 32 MPI ranks across 2 nodes -----"
+srun --nodes=2 --ntasks=32 --ntasks-per-node=16 hostname | sort | uniq -c
+echo
+
+echo "----- Correctness reference -----"
+srun --nodes=1 --ntasks=1 --cpus-per-task=1 \
+    ./serial_segmented_sieve "${CORRECTNESS_N}" > /dev/null
+
+echo "----- Multi-node correctness: N=${CORRECTNESS_N} -----"
+CORRECT_OUTPUT=$(srun --nodes=2 --ntasks=32 --ntasks-per-node=16 \
+    ./task1_mpi "${CORRECTNESS_N}")
+printf '%s\n' "${CORRECT_OUTPUT}"
+
+PRIME_COUNT=$(printf '%s\n' "${CORRECT_OUTPUT}" | awk -F': ' '$1=="Prime count" {print $2; exit}')
+if [ "${PRIME_COUNT}" != "${EXPECTED_CORRECTNESS_COUNT}" ]; then
+    echo "ERROR: expected ${EXPECTED_CORRECTNESS_COUNT} primes, got ${PRIME_COUNT}" >&2
+    exit 1
+fi
+
+LINES=$(wc -l < MPI_Primes.txt)
+if [ "${LINES}" -ne "${EXPECTED_CORRECTNESS_COUNT}" ]; then
+    echo "ERROR: MPI_Primes.txt has ${LINES} lines" >&2
+    exit 1
+fi
+
+sort -n -c MPI_Primes.txt
+cmp -s MPI_Primes.txt Serial_Primes.txt
+echo "Task 1 multi-node correctness: PASS"
+
+rm -f MPI_Primes.txt Serial_Primes.txt
+
+echo
+echo "----- Multi-node performance demonstration: N=${PERFORMANCE_N} -----"
+PERF_OUTPUT=$(srun --nodes=2 --ntasks=32 --ntasks-per-node=16 \
+    ./task1_mpi "${PERFORMANCE_N}")
+printf '%s\n' "${PERF_OUTPUT}"
+
+PERF_COUNT=$(printf '%s\n' "${PERF_OUTPUT}" | awk -F': ' '$1=="Prime count" {print $2; exit}')
+PERF_TIME=$(printf '%s\n' "${PERF_OUTPUT}" | awk -F': ' '$1=="Overall time (s)" {print $2; exit}')
+
+echo "Open MPI,${PERFORMANCE_N},32,2,${PERF_COUNT},${PERF_TIME}" >> "${CSV_FILE}"
+rm -f MPI_Primes.txt
+
+echo
+echo "===== Task 1 multi-node evidence complete ====="
+echo "CSV: ${CSV_FILE}"
+echo "Metadata: ${META_FILE}"

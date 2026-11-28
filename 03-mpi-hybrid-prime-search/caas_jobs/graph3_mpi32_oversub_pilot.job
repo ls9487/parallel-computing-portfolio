@@ -1,0 +1,49 @@
+#!/bin/bash
+#SBATCH --job-name=g3_mpi32_pilot
+#SBATCH --time=00:05:00
+#SBATCH --mem=8G
+#SBATCH --ntasks=16
+#SBATCH --cpus-per-task=1
+#SBATCH --ntasks-per-node=16
+#SBATCH --partition=defq
+#SBATCH --output=graph3_mpi32_pilot_%j.out
+#SBATCH --error=graph3_mpi32_pilot_%j.err
+
+set -euo pipefail
+
+N=1000000000
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+
+echo "===== Graph 3 MPI oversubscription capability pilot ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "Allocated MPI task slots: ${SLURM_NTASKS}"
+echo "Allocated CPUs per task: ${SLURM_CPUS_PER_TASK}"
+echo "Requested MPI processes for test: 32"
+echo "Fixed N: ${N}"
+echo "Purpose: test 32 MPI processes sharing 16 allocated CPU cores on one node"
+echo "Status: development pilot only; not final graph evidence"
+echo
+
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic \
+    task1_fastio_final.c -lm -o task1
+
+echo "----- Warm-up -----"
+srun --overcommit --nodes=1 --ntasks=32 ./task1 "${N}" > /dev/null
+rm -f MPI_Primes.txt
+
+for RUN in 1 2; do
+    echo
+    echo "----- Measured run ${RUN} -----"
+    srun --overcommit --nodes=1 --ntasks=32 ./task1 "${N}"
+    LINES=$(wc -l < MPI_Primes.txt)
+    echo "Output lines: ${LINES}"
+    sort -n -c MPI_Primes.txt
+    echo "Sorted-order check: PASS"
+    rm -f MPI_Primes.txt
+done
+
+echo
+echo "===== MPI 32-process oversubscription pilot complete ====="

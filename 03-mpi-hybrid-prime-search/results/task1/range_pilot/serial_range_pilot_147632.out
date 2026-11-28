@@ -1,0 +1,50 @@
+===== Serial common-range pilot =====
+Job ID: 147632
+Node(s): student-caas-n01
+CPUs per task: 1
+Pilot only - not final graph evidence.
+
+===== N=500000000 =====
+Prime search complete.
+N: 500000000
+Prime count: 26355867
+Segment size (odd candidates): 65536
+Base-prime time (s): 0.000075
+Segmented search time (s): 0.706210
+Prime file write time (s): 0.713623
+Computational time only (s): 0.706285
+Overall time (s): 1.836752
+
+===== N=600000000 =====
+Prime search complete.
+N: 600000000
+Prime count: 31324703
+Segment size (odd candidates): 65536
+Base-prime time (s): 0.000080
+Segmented search time (s): 0.850586
+Prime file write time (s): 0.842888
+Computational time only (s): 0.850666
+Overall time (s): 2.309344
+
+===== N=800000000 =====
+Prime search complete.
+N: 800000000
+Prime count: 41146179
+Segment size (odd candidates): 65536
+Base-prime time (s): 0.000088
+Segmented search time (s): 1.142768
+Prime file write time (s): 1.107025
+Computational time only (s): 1.142856
+Overall time (s): 2.975623
+
+===== N=1000000000 =====
+Prime search complete.
+N: 1000000000
+Prime count: 50847534
+Segment size (odd candidates): 65536
+Base-prime time (s): 0.000093
+Segmented search time (s): 1.439325
+Prime file write time (s): 1.372717
+Computational time only (s): 1.439418
+Overall time (s): 3.722185
+

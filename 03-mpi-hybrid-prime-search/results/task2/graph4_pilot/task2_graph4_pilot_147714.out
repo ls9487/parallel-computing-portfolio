@@ -1,0 +1,28 @@
+===== Task 2 / Graph 4 Performance Pilot =====
+Job ID: 147714
+Date: Sat Sep 19 14:26:31 AEST 2026
+Node(s): student-caas-n01
+Fixed N: 1000000000
+Fixed MPI processes: 4
+Threads per process tested: 1 2 4 8
+Allocated CPUs per MPI process: 4
+Status: development pilot only
+
+----- Pure MPI baseline: 4 processes -----
+MPI baseline: Overall=2.470482s PrimeCount=50847534
+
+----- Hybrid: 4 MPI x 1 OpenMP -----
+Hybrid 4x1: Overall=2.358623s PrimeCount=50847534
+
+----- Hybrid: 4 MPI x 2 OpenMP -----
+Hybrid 4x2: Overall=2.123198s PrimeCount=50847534
+
+----- Hybrid: 4 MPI x 4 OpenMP -----
+Hybrid 4x4: Overall=1.977100s PrimeCount=50847534
+
+----- Hybrid: 4 MPI x 8 OpenMP -----
+Hybrid 4x8: Overall=2.133710s PrimeCount=50847534
+
+===== Task 2 / Graph 4 pilot complete =====
+Raw CSV: task2_graph4_pilot_147714.csv
+Metadata: task2_graph4_pilot_metadata_147714.txt

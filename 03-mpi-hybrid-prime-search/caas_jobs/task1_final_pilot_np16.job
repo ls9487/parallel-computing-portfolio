@@ -1,0 +1,58 @@
+#!/bin/bash
+#SBATCH --job-name=t1_final_pilot_np16
+#SBATCH --time=00:10:00
+#SBATCH --mem=8G
+#SBATCH --ntasks=16
+#SBATCH --cpus-per-task=1
+#SBATCH --ntasks-per-node=16
+#SBATCH --partition=defq
+#SBATCH --output=task1_final_pilot_np16_%j.out
+#SBATCH --error=task1_final_pilot_np16_%j.err
+
+set -euo pipefail
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+
+echo "===== FIT3143 Lab 2 Task 1 Final Overall-Time Pilot ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Allocated nodes: ${SLURM_JOB_NODELIST}"
+echo "MPI processes: ${SLURM_NTASKS}"
+echo "CPUs per task: ${SLURM_CPUS_PER_TASK}"
+echo "MPI processes per node: 16"
+echo "Purpose: locate an N range where final end-to-end runtime is >= 1 s"
+echo
+
+echo "===== Compile ====="
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic task1.c -lm -o task1
+echo
+
+# Pilot only. These runs are not final graph evidence.
+# The final program really gathers and writes the sorted prime file, so the
+# reported Overall time includes the output path required by Task 1.
+N_VALUES=(
+    50000000
+    100000000
+    150000000
+    200000000
+    300000000
+    500000000
+)
+
+for N in "${N_VALUES[@]}"; do
+    echo
+    echo "===== N=${N} ====="
+    srun --ntasks=16 ./task1 "${N}"
+
+    # Keep only a small amount of correctness evidence in stdout.
+    LINES=$(wc -l < MPI_Primes.txt)
+    FIRST=$(head -n 1 MPI_Primes.txt)
+    LAST=$(tail -n 1 MPI_Primes.txt)
+    echo "Output lines: ${LINES}"
+    echo "First prime: ${FIRST}"
+    echo "Last prime: ${LAST}"
+done
+
+echo
+echo "===== Pilot complete ====="
+echo "Use the reported 'Overall time (s)' values only to choose the formal N range."

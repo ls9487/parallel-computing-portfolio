@@ -1,0 +1,80 @@
+#!/bin/bash
+#SBATCH --job-name=g3_serial
+#SBATCH --time=00:10:00
+#SBATCH --mem=8G
+#SBATCH --nodes=1
+#SBATCH --nodelist=student-caas-n01
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --partition=defq
+#SBATCH --output=graph3_serial_formal_%j.out
+#SBATCH --error=graph3_serial_formal_%j.err
+
+set -euo pipefail
+
+N=1000000000
+MEASURED_RUNS=6
+
+RAW_FILE="graph3_serial_raw_${SLURM_JOB_ID}.csv"
+META_FILE="graph3_serial_metadata_${SLURM_JOB_ID}.txt"
+
+echo "===== Graph 3 Formal Serial Baseline ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "Fixed N: ${N}"
+echo
+
+gcc -O3 -std=c11 -Wall -Wextra -Wpedantic \
+    serial_segmented_sieve_fastio.c -lm -o serial_segmented_sieve
+
+echo "n,Run,Prime Count,Base Prime Time (s),Search Time (s),File Write Time (s),Computational Time (s),Overall Time (s)" > "${RAW_FILE}"
+
+{
+    echo "Experiment: Graph 3 formal serial baseline"
+    echo "Job ID: ${SLURM_JOB_ID}"
+    echo "Date: $(date)"
+    echo "Allocated node(s): ${SLURM_JOB_NODELIST}"
+    echo "CPU model: $(lscpu | awk -F: '/Model name/ {gsub(/^[ \t]+/, "", $2); print $2; exit}')"
+    echo "Compiler: $(gcc --version | head -n 1)"
+    echo "Compiler flags: -O3 -std=c11 -Wall -Wextra -Wpedantic"
+    echo "Fixed N: ${N}"
+    echo "Cores allocated: 1"
+    echo "Segment size (odd candidates): 65536"
+    echo "Output method: buffered text writer"
+    echo "Warm-up runs: 1"
+    echo "Measured runs: ${MEASURED_RUNS}"
+    echo "Measured metric: overall wall-clock time"
+    echo "Status: official Graph 3 evidence"
+} > "${META_FILE}"
+
+extract_value() {
+    local label="$1"
+    local data="$2"
+    printf '%s\n' "${data}" | awk -F': ' -v key="${label}" '$1 == key {print $2; exit}'
+}
+
+echo "----- Warm-up -----"
+srun --nodes=1 --ntasks=1 --cpus-per-task=1 ./serial_segmented_sieve "${N}" > /dev/null
+rm -f Serial_Primes.txt
+
+for RUN in $(seq 1 "${MEASURED_RUNS}"); do
+    OUTPUT=$(srun --nodes=1 --ntasks=1 --cpus-per-task=1 ./serial_segmented_sieve "${N}")
+
+    PRIME_COUNT=$(extract_value "Prime count" "${OUTPUT}")
+    BASE_TIME=$(extract_value "Base-prime time (s)" "${OUTPUT}")
+    SEARCH_TIME=$(extract_value "Segmented search time (s)" "${OUTPUT}")
+    WRITE_TIME=$(extract_value "Prime file write time (s)" "${OUTPUT}")
+    COMPUTE_TIME=$(extract_value "Computational time only (s)" "${OUTPUT}")
+    OVERALL_TIME=$(extract_value "Overall time (s)" "${OUTPUT}")
+
+    echo "${N},${RUN},${PRIME_COUNT},${BASE_TIME},${SEARCH_TIME},${WRITE_TIME},${COMPUTE_TIME},${OVERALL_TIME}" >> "${RAW_FILE}"
+    echo "Run=${RUN} Overall=${OVERALL_TIME}s PrimeCount=${PRIME_COUNT}"
+
+    rm -f Serial_Primes.txt
+done
+
+echo
+echo "===== Graph 3 serial baseline complete ====="
+echo "Raw CSV: ${RAW_FILE}"
+echo "Metadata: ${META_FILE}"

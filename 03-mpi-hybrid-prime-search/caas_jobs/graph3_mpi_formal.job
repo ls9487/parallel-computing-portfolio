@@ -1,0 +1,116 @@
+#!/bin/bash
+#SBATCH --job-name=g3_mpi
+#SBATCH --time=00:10:00
+#SBATCH --mem=8G
+#SBATCH --nodes=1
+#SBATCH --nodelist=student-caas-n01
+#SBATCH --ntasks=16
+#SBATCH --cpus-per-task=1
+#SBATCH --partition=defq
+#SBATCH --output=graph3_mpi_formal_%j.out
+#SBATCH --error=graph3_mpi_formal_%j.err
+
+set -euo pipefail
+
+N=1000000000
+WORKERS=(1 2 4 8 16 32)
+MEASURED_RUNS=6
+
+RAW_FILE="graph3_mpi_raw_${SLURM_JOB_ID}.csv"
+META_FILE="graph3_mpi_metadata_${SLURM_JOB_ID}.txt"
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+
+echo "===== Graph 3 Formal Open MPI Scaling ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "Allocated MPI task slots: ${SLURM_NTASKS}"
+echo "Allocated CPUs per task: ${SLURM_CPUS_PER_TASK}"
+echo "Fixed N: ${N}"
+echo "Processes tested: ${WORKERS[*]}"
+echo
+
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic \
+    task1_fastio_final.c -lm -o task1
+
+echo "n,Run,Execution Position,Prime Count,MPI Processes,Base Prime Time (s),Maximum Parallel Search Time (s),Maximum Result Collection Time (s),File Write Time (s),Overall Time (s)" > "${RAW_FILE}"
+
+{
+    echo "Experiment: Graph 3 formal Open MPI process scaling"
+    echo "Job ID: ${SLURM_JOB_ID}"
+    echo "Date: $(date)"
+    echo "Allocated node(s): ${SLURM_JOB_NODELIST}"
+    echo "CPU model: $(lscpu | awk -F: '/Model name/ {gsub(/^[ \t]+/, "", $2); print $2; exit}')"
+    echo "Compiler: $(mpicc --version | head -n 1)"
+    echo "Compiler flags: -O3 -std=c11 -Wall -Wextra -Wpedantic"
+    echo "Fixed N: ${N}"
+    echo "Physical CPU cores allocated: 16"
+    echo "MPI processes tested: ${WORKERS[*]}"
+    echo "Oversubscription point: 32 MPI processes on 16 allocated CPU cores using srun --overcommit"
+    echo "Workload method: Block-Cyclic"
+    echo "Segment size (odd candidates): 65536"
+    echo "Output method: buffered text writer"
+    echo "Warm-up runs per process count: 1"
+    echo "Measured runs per process count: ${MEASURED_RUNS}"
+    echo "Execution-order control: cyclic rotation; each process count appears once in each execution position"
+    echo "Measured metric: overall wall-clock time"
+    echo "Status: official Graph 3 evidence"
+} > "${META_FILE}"
+
+extract_value() {
+    local label="$1"
+    local data="$2"
+    printf '%s\n' "${data}" | awk -F': ' -v key="${label}" '$1 == key {print $2; exit}'
+}
+
+run_mpi() {
+    local workers="$1"
+
+    if [ "${workers}" -le 16 ]; then
+        srun --nodes=1 --ntasks="${workers}" ./task1 "${N}"
+    else
+        srun --overcommit --nodes=1 --ntasks="${workers}" ./task1 "${N}"
+    fi
+}
+
+echo "===== Warm-ups ====="
+for PROCESSES in "${WORKERS[@]}"; do
+    echo "Warm-up: ${PROCESSES} processes"
+    run_mpi "${PROCESSES}" > /dev/null
+    rm -f MPI_Primes.txt
+done
+
+COUNT=${#WORKERS[@]}
+
+for RUN in $(seq 1 "${MEASURED_RUNS}"); do
+    OFFSET=$((RUN - 1))
+    echo
+    echo "===== Measured round ${RUN} ====="
+
+    for POS_ZERO in $(seq 0 $((COUNT - 1))); do
+        INDEX=$(((POS_ZERO + OFFSET) % COUNT))
+        PROCESSES=${WORKERS[$INDEX]}
+        POSITION=$((POS_ZERO + 1))
+
+        OUTPUT=$(run_mpi "${PROCESSES}")
+
+        PRIME_COUNT=$(extract_value "Prime count" "${OUTPUT}")
+        ACTUAL_PROCESSES=$(extract_value "MPI processes" "${OUTPUT}")
+        BASE_TIME=$(extract_value "Base-prime time (s)" "${OUTPUT}")
+        SEARCH_TIME=$(extract_value "Maximum parallel search time (s)" "${OUTPUT}")
+        COLLECTION_TIME=$(extract_value "Maximum result collection time (s)" "${OUTPUT}")
+        WRITE_TIME=$(extract_value "Prime file write time (s)" "${OUTPUT}")
+        OVERALL_TIME=$(extract_value "Overall time (s)" "${OUTPUT}")
+
+        echo "${N},${RUN},${POSITION},${PRIME_COUNT},${ACTUAL_PROCESSES},${BASE_TIME},${SEARCH_TIME},${COLLECTION_TIME},${WRITE_TIME},${OVERALL_TIME}" >> "${RAW_FILE}"
+        echo "Run=${RUN} Position=${POSITION} Processes=${ACTUAL_PROCESSES} Overall=${OVERALL_TIME}s"
+
+        rm -f MPI_Primes.txt
+    done
+done
+
+echo
+echo "===== Graph 3 Open MPI scaling complete ====="
+echo "Raw CSV: ${RAW_FILE}"
+echo "Metadata: ${META_FILE}"

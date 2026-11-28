@@ -1,0 +1,66 @@
+===== Task 2 Hybrid Correctness Check =====
+Job ID: 147713
+Date: Sat Sep 19 14:20:48 AEST 2026
+Node(s): student-caas-n01
+CPU model: 
+N: 1000000
+Expected prime count: 78498
+
+----- Serial reference -----
+Serial prime count: 78498
+
+----- Hybrid 1 MPI x 1 OpenMP -----
+Prime search complete.
+N: 1000000
+MPI processes: 1
+OpenMP threads per process: 1
+Total workers: 1
+MPI workload method: Block-Cyclic
+OpenMP rank-local distribution: Contiguous local block ordinals
+Segment size (odd candidates): 65536
+Prime count: 78498
+Base-prime time (s): 0.000003
+Maximum hybrid search time (s): 0.002156
+Maximum result collection time (s): 0.000257
+Prime file write time (s): 0.009385
+Overall time (s): 0.011815
+Output file: Hybrid_Primes.txt
+Correctness: PASS
+
+----- Hybrid 2 MPI x 2 OpenMP -----
+Prime search complete.
+N: 1000000
+MPI processes: 2
+OpenMP threads per process: 2
+Total workers: 4
+MPI workload method: Block-Cyclic
+OpenMP rank-local distribution: Contiguous local block ordinals
+Segment size (odd candidates): 65536
+Prime count: 78498
+Base-prime time (s): 0.000003
+Maximum hybrid search time (s): 0.000829
+Maximum result collection time (s): 0.000407
+Prime file write time (s): 0.006279
+Overall time (s): 0.007569
+Output file: Hybrid_Primes.txt
+Correctness: PASS
+
+----- Hybrid 4 MPI x 4 OpenMP -----
+Prime search complete.
+N: 1000000
+MPI processes: 4
+OpenMP threads per process: 4
+Total workers: 16
+MPI workload method: Block-Cyclic
+OpenMP rank-local distribution: Contiguous local block ordinals
+Segment size (odd candidates): 65536
+Prime count: 78498
+Base-prime time (s): 0.000003
+Maximum hybrid search time (s): 0.011734
+Maximum result collection time (s): 0.011737
+Prime file write time (s): 0.006518
+Overall time (s): 0.018926
+Output file: Hybrid_Primes.txt
+Correctness: PASS
+
+===== Task 2 correctness check: PASS =====

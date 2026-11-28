@@ -1,0 +1,50 @@
+===== FIT3143 Lab 2 Task 1 Final Correctness Check =====
+Job ID: 147624
+Date: Sat Sep 19 01:37:06 AEST 2026
+Nodes: student-caas-n01
+MPI processes: 4
+CPUs per task: 1
+
+===== Compile =====
+
+===== Run: N=1000000, 4 MPI processes =====
+Prime search complete.
+N: 1000000
+MPI processes: 4
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 78498
+Base-prime time (s): 0.000003
+Maximum parallel search time (s): 0.000508
+Maximum result collection time (s): 0.000647
+Prime file write time (s): 0.011238
+Overall time (s): 0.012366
+Output file: MPI_Primes.txt
+
+===== Verify output =====
+Lines in MPI_Primes.txt: 78498
+Sorted-order check: PASS
+First 10 primes:
+2
+3
+5
+7
+11
+13
+17
+19
+23
+29
+Last 10 primes:
+999863
+999883
+999907
+999917
+999931
+999953
+999959
+999961
+999979
+999983
+
+Correctness check: PASS

@@ -1,0 +1,31 @@
+#!/bin/bash
+#SBATCH --job-name=lab2_mpi_range_pilot
+#SBATCH --time=00:05:00
+#SBATCH --mem=8G
+#SBATCH --ntasks=16
+#SBATCH --cpus-per-task=1
+#SBATCH --ntasks-per-node=16
+#SBATCH --partition=defq
+#SBATCH --output=mpi_range_pilot_%j.out
+#SBATCH --error=mpi_range_pilot_%j.err
+
+set -euo pipefail
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+
+echo "===== MPI 16-process common-range pilot ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "MPI processes: ${SLURM_NTASKS}"
+echo "CPUs per task: ${SLURM_CPUS_PER_TASK}"
+echo "Pilot only - not final graph evidence."
+echo
+
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic task1_fastio_final.c -lm -o task1
+
+N_VALUES=(500000000 600000000 800000000 1000000000)
+
+for N in "${N_VALUES[@]}"; do
+    echo "===== N=${N} ====="
+    srun --ntasks=16 ./task1 "${N}"
+    echo
+done

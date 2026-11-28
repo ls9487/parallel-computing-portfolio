@@ -1,0 +1,108 @@
+#!/bin/bash
+#SBATCH --job-name=t2_multinode
+#SBATCH --time=00:10:00
+#SBATCH --mem=8G
+#SBATCH --nodes=2
+#SBATCH --ntasks=8
+#SBATCH --ntasks-per-node=4
+#SBATCH --cpus-per-task=4
+#SBATCH --partition=defq
+#SBATCH --output=task2_multinode_%j.out
+#SBATCH --error=task2_multinode_%j.err
+
+set -euo pipefail
+
+CORRECTNESS_N=1000000
+PERFORMANCE_N=1000000000
+EXPECTED_CORRECTNESS_COUNT=78498
+OMP_THREADS=4
+
+CSV_FILE="task2_multinode_evidence_${SLURM_JOB_ID}.csv"
+META_FILE="task2_multinode_metadata_${SLURM_JOB_ID}.txt"
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+export OMP_NUM_THREADS="${OMP_THREADS}"
+export OMP_DYNAMIC=FALSE
+export OMP_PROC_BIND=FALSE
+
+echo "===== Task 2 Hybrid Multi-Node CAAS Evidence ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Allocated nodes: ${SLURM_JOB_NODELIST}"
+echo "Node list:"
+scontrol show hostnames "${SLURM_JOB_NODELIST}"
+echo
+
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic -fopenmp \
+    task2_lab2_final.c -lm -o task2_hybrid
+
+gcc -O3 -std=c11 -Wall -Wextra -Wpedantic \
+    serial_segmented_sieve_fastio.c -lm -o serial_segmented_sieve
+
+{
+    echo "Experiment: Task 2 supplementary multi-node CAAS evidence"
+    echo "Job ID: ${SLURM_JOB_ID}"
+    echo "Date: $(date)"
+    echo "Allocated nodes: ${SLURM_JOB_NODELIST}"
+    echo "MPI processes: 8"
+    echo "MPI processes per node: 4"
+    echo "OpenMP threads per MPI process: ${OMP_THREADS}"
+    echo "Total software workers: 32"
+    echo "Total allocated CPU cores: 32"
+    echo "Workload method: MPI Block-Cyclic + intra-rank OpenMP"
+    echo "Segment size (odd candidates): 65536"
+    echo "Output method: buffered text writer"
+    echo "Correctness N: ${CORRECTNESS_N}"
+    echo "Performance demonstration N: ${PERFORMANCE_N}"
+    echo "Status: supplementary multi-node evidence; not a required graph dataset"
+} > "${META_FILE}"
+
+echo "Implementation,n,MPI Processes,Threads Per Process,Total Workers,Nodes,Prime Count,Overall Time (s)" > "${CSV_FILE}"
+
+echo "----- Placement proof: 8 MPI ranks across 2 nodes -----"
+srun --nodes=2 --ntasks=8 --ntasks-per-node=4 --cpus-per-task=4 hostname | sort | uniq -c
+echo
+
+echo "----- Correctness reference -----"
+srun --nodes=1 --ntasks=1 --cpus-per-task=1 \
+    ./serial_segmented_sieve "${CORRECTNESS_N}" > /dev/null
+
+echo "----- Multi-node hybrid correctness: N=${CORRECTNESS_N} -----"
+CORRECT_OUTPUT=$(srun --nodes=2 --ntasks=8 --ntasks-per-node=4 --cpus-per-task=4 \
+    ./task2_hybrid "${CORRECTNESS_N}")
+printf '%s\n' "${CORRECT_OUTPUT}"
+
+PRIME_COUNT=$(printf '%s\n' "${CORRECT_OUTPUT}" | awk -F': ' '$1=="Prime count" {print $2; exit}')
+if [ "${PRIME_COUNT}" != "${EXPECTED_CORRECTNESS_COUNT}" ]; then
+    echo "ERROR: expected ${EXPECTED_CORRECTNESS_COUNT} primes, got ${PRIME_COUNT}" >&2
+    exit 1
+fi
+
+LINES=$(wc -l < Hybrid_Primes.txt)
+if [ "${LINES}" -ne "${EXPECTED_CORRECTNESS_COUNT}" ]; then
+    echo "ERROR: Hybrid_Primes.txt has ${LINES} lines" >&2
+    exit 1
+fi
+
+sort -n -c Hybrid_Primes.txt
+cmp -s Hybrid_Primes.txt Serial_Primes.txt
+echo "Task 2 multi-node correctness: PASS"
+
+rm -f Hybrid_Primes.txt Serial_Primes.txt
+
+echo
+echo "----- Multi-node hybrid performance demonstration: N=${PERFORMANCE_N} -----"
+PERF_OUTPUT=$(srun --nodes=2 --ntasks=8 --ntasks-per-node=4 --cpus-per-task=4 \
+    ./task2_hybrid "${PERFORMANCE_N}")
+printf '%s\n' "${PERF_OUTPUT}"
+
+PERF_COUNT=$(printf '%s\n' "${PERF_OUTPUT}" | awk -F': ' '$1=="Prime count" {print $2; exit}')
+PERF_TIME=$(printf '%s\n' "${PERF_OUTPUT}" | awk -F': ' '$1=="Overall time (s)" {print $2; exit}')
+
+echo "Hybrid,${PERFORMANCE_N},8,4,32,2,${PERF_COUNT},${PERF_TIME}" >> "${CSV_FILE}"
+rm -f Hybrid_Primes.txt
+
+echo
+echo "===== Task 2 multi-node evidence complete ====="
+echo "CSV: ${CSV_FILE}"
+echo "Metadata: ${META_FILE}"

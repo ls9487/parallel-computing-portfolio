@@ -1,0 +1,95 @@
+#!/bin/bash
+#SBATCH --job-name=g12_mpi
+#SBATCH --time=00:10:00
+#SBATCH --mem=8G
+#SBATCH --ntasks=16
+#SBATCH --cpus-per-task=1
+#SBATCH --ntasks-per-node=16
+#SBATCH --partition=defq
+#SBATCH --output=graph12_mpi_part%j.out
+#SBATCH --error=graph12_mpi_part%j.err
+
+set -euo pipefail
+
+PART=${PART:-1}
+
+case "${PART}" in
+    1) N_VALUES=(600000000 620000000 640000000 660000000 680000000 700000000 720000000 740000000 760000000 780000000) ;;
+    2) N_VALUES=(800000000 820000000 840000000 860000000 880000000 900000000 920000000 940000000 960000000 980000000) ;;
+    3) N_VALUES=(1000000000 1020000000 1040000000 1060000000 1080000000 1100000000 1120000000 1140000000 1160000000 1180000000) ;;
+    *) echo "Error: PART must be 1, 2, or 3."; exit 1 ;;
+esac
+
+RAW_FILE="graph12_mpi_part${PART}_raw_${SLURM_JOB_ID}.csv"
+META_FILE="graph12_mpi_part${PART}_metadata_${SLURM_JOB_ID}.txt"
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+
+echo "===== Graph 1/2 Formal Open MPI - Part ${PART} ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "MPI processes: ${SLURM_NTASKS}"
+echo
+
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic \
+    task1_fastio_final.c -lm -o task1
+
+echo "n,Run,Prime Count,MPI Processes,Base Prime Time (s),Maximum Parallel Search Time (s),Maximum Result Collection Time (s),File Write Time (s),Overall Time (s)" > "${RAW_FILE}"
+
+{
+    echo "Experiment: Graph 1/2 formal Open MPI comparison"
+    echo "Part: ${PART} of 3"
+    echo "Job ID: ${SLURM_JOB_ID}"
+    echo "Date: $(date)"
+    echo "Allocated node(s): ${SLURM_JOB_NODELIST}"
+    echo "CPU model: $(lscpu | awk -F: '/Model name/ {gsub(/^[ \t]+/, "", $2); print $2; exit}')"
+    echo "Compiler: $(mpicc --version | head -n 1)"
+    echo "Compiler flags: -O3 -std=c11 -Wall -Wextra -Wpedantic"
+    echo "MPI processes: ${SLURM_NTASKS}"
+    echo "CPUs per MPI process: ${SLURM_CPUS_PER_TASK}"
+    echo "MPI processes per node: 16"
+    echo "Workload method: Block-Cyclic"
+    echo "Segment size (odd candidates): 65536"
+    echo "Output method: buffered text writer"
+    echo "Warm-up runs per N: 1"
+    echo "Measured runs per N: 5"
+    echo "Overall N range: 600000000 to 1180000000"
+    echo "Overall N step: 20000000"
+    echo "Overall number of N values: 30"
+    echo "This part N values: ${N_VALUES[*]}"
+} > "${META_FILE}"
+
+extract_value() {
+    local label="$1"
+    local data="$2"
+    printf '%s\n' "${data}" | awk -F': ' -v key="${label}" '$1 == key {print $2; exit}'
+}
+
+for N in "${N_VALUES[@]}"; do
+    echo
+    echo "----- N=${N} warm-up -----"
+    srun --ntasks=16 ./task1 "${N}" > /dev/null
+    rm -f MPI_Primes.txt
+
+    for RUN in 1 2 3 4 5; do
+        OUTPUT=$(srun --ntasks=16 ./task1 "${N}")
+
+        PRIME_COUNT=$(extract_value "Prime count" "${OUTPUT}")
+        PROCESSES=$(extract_value "MPI processes" "${OUTPUT}")
+        BASE_TIME=$(extract_value "Base-prime time (s)" "${OUTPUT}")
+        SEARCH_TIME=$(extract_value "Maximum parallel search time (s)" "${OUTPUT}")
+        COLLECTION_TIME=$(extract_value "Maximum result collection time (s)" "${OUTPUT}")
+        WRITE_TIME=$(extract_value "Prime file write time (s)" "${OUTPUT}")
+        OVERALL_TIME=$(extract_value "Overall time (s)" "${OUTPUT}")
+
+        echo "${N},${RUN},${PRIME_COUNT},${PROCESSES},${BASE_TIME},${SEARCH_TIME},${COLLECTION_TIME},${WRITE_TIME},${OVERALL_TIME}" >> "${RAW_FILE}"
+        echo "N=${N} Run=${RUN} Overall=${OVERALL_TIME}s PrimeCount=${PRIME_COUNT}"
+
+        rm -f MPI_Primes.txt
+    done
+done
+
+echo
+echo "===== MPI Part ${PART} complete ====="
+echo "Raw CSV: ${RAW_FILE}"
+echo "Metadata: ${META_FILE}"

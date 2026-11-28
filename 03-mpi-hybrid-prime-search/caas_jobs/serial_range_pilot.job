@@ -1,0 +1,29 @@
+#!/bin/bash
+#SBATCH --job-name=lab2_serial_range_pilot
+#SBATCH --time=00:05:00
+#SBATCH --mem=8G
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --partition=defq
+#SBATCH --output=serial_range_pilot_%j.out
+#SBATCH --error=serial_range_pilot_%j.err
+
+set -euo pipefail
+
+echo "===== Serial common-range pilot ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "CPUs per task: ${SLURM_CPUS_PER_TASK}"
+echo "Pilot only - not final graph evidence."
+echo
+
+gcc -O3 -std=c11 -Wall -Wextra -Wpedantic \
+    serial_segmented_sieve_fastio.c -lm -o serial_segmented_sieve
+
+N_VALUES=(500000000 600000000 800000000 1000000000)
+
+for N in "${N_VALUES[@]}"; do
+    echo "===== N=${N} ====="
+    srun --ntasks=1 --cpus-per-task=1 ./serial_segmented_sieve "${N}"
+    echo
+done

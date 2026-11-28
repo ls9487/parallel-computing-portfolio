@@ -1,0 +1,63 @@
+===== MPI 16-process common-range pilot =====
+Job ID: 147634
+Node(s): student-caas-n01
+MPI processes: 16
+CPUs per task: 1
+Pilot only - not final graph evidence.
+
+===== N=500000000 =====
+Prime search complete.
+N: 500000000
+MPI processes: 16
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 26355867
+Base-prime time (s): 0.000051
+Maximum parallel search time (s): 0.051208
+Maximum result collection time (s): 0.046603
+Prime file write time (s): 1.000940
+Overall time (s): 1.098596
+Output file: MPI_Primes.txt
+
+===== N=600000000 =====
+Prime search complete.
+N: 600000000
+MPI processes: 16
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 31324703
+Base-prime time (s): 0.000064
+Maximum parallel search time (s): 0.059013
+Maximum result collection time (s): 0.060755
+Prime file write time (s): 1.230257
+Overall time (s): 1.349429
+Output file: MPI_Primes.txt
+
+===== N=800000000 =====
+Prime search complete.
+N: 800000000
+MPI processes: 16
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 41146179
+Base-prime time (s): 0.000058
+Maximum parallel search time (s): 0.078740
+Maximum result collection time (s): 0.075652
+Prime file write time (s): 1.540706
+Overall time (s): 1.692161
+Output file: MPI_Primes.txt
+
+===== N=1000000000 =====
+Prime search complete.
+N: 1000000000
+MPI processes: 16
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 50847534
+Base-prime time (s): 0.000072
+Maximum parallel search time (s): 0.113605
+Maximum result collection time (s): 0.105176
+Prime file write time (s): 2.310093
+Overall time (s): 2.513012
+Output file: MPI_Primes.txt
+

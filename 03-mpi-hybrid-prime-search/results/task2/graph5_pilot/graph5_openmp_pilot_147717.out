@@ -1,0 +1,24 @@
+===== Graph 5 OpenMP Pilot =====
+Job ID: 147717
+Date: Sat Sep 19 14:51:56 AEST 2026
+Node(s): student-caas-n01
+Fixed N: 1000000000
+OpenMP threads tested: 1 4 9 16
+Status: development pilot only
+
+
+----- OpenMP 1 threads -----
+OpenMP 1: Overall=3.986756s PrimeCount=50847534
+
+----- OpenMP 4 threads -----
+OpenMP 4: Overall=2.815345s PrimeCount=50847534
+
+----- OpenMP 9 threads -----
+OpenMP 9: Overall=2.577214s PrimeCount=50847534
+
+----- OpenMP 16 threads -----
+OpenMP 16: Overall=2.169767s PrimeCount=50847534
+
+===== Graph 5 OpenMP pilot complete =====
+Raw CSV: graph5_openmp_pilot_147717.csv
+Metadata: graph5_openmp_pilot_metadata_147717.txt

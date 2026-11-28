@@ -1,0 +1,114 @@
+#!/bin/bash
+#SBATCH --job-name=t2_g4_pilot
+#SBATCH --time=00:05:00
+#SBATCH --mem=8G
+#SBATCH --nodes=1
+#SBATCH --nodelist=student-caas-n01
+#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=4
+#SBATCH --partition=defq
+#SBATCH --output=task2_graph4_pilot_%j.out
+#SBATCH --error=task2_graph4_pilot_%j.err
+
+set -euo pipefail
+
+N=1000000000
+MPI_PROCESSES=4
+THREADS=(1 2 4 8)
+
+RAW_FILE="task2_graph4_pilot_${SLURM_JOB_ID}.csv"
+META_FILE="task2_graph4_pilot_metadata_${SLURM_JOB_ID}.txt"
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+
+export OMP_DYNAMIC=FALSE
+export OMP_PROC_BIND=FALSE
+
+echo "===== Task 2 / Graph 4 Performance Pilot ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "Fixed N: ${N}"
+echo "Fixed MPI processes: ${MPI_PROCESSES}"
+echo "Threads per process tested: ${THREADS[*]}"
+echo "Allocated CPUs per MPI process: ${SLURM_CPUS_PER_TASK}"
+echo "Status: development pilot only"
+echo
+
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic -fopenmp \
+    task2_lab2_final.c -lm -o task2_hybrid
+
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic \
+    task1_fastio_final.c -lm -o task1_mpi
+
+echo "Implementation,MPI Processes,Threads Per Process,Total Workers,Prime Count,Search Time (s),Collection Time (s),File Write Time (s),Overall Time (s)" > "${RAW_FILE}"
+
+{
+    echo "Experiment: Task 2 / Graph 4 development pilot"
+    echo "Job ID: ${SLURM_JOB_ID}"
+    echo "Date: $(date)"
+    echo "Allocated node(s): ${SLURM_JOB_NODELIST}"
+    echo "CPU model: $(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -n 1)"
+    echo "Compiler: $(mpicc --version | head -n 1)"
+    echo "Fixed N: ${N}"
+    echo "Fixed MPI processes: ${MPI_PROCESSES}"
+    echo "Threads per MPI process tested: ${THREADS[*]}"
+    echo "Physical CPU cores allocated: $((SLURM_NTASKS * SLURM_CPUS_PER_TASK))"
+    echo "4 x 8 configuration: intentional thread oversubscription (32 software threads on 16 allocated CPU cores)"
+    echo "Segment size (odd candidates): 65536"
+    echo "MPI workload method: Block-Cyclic"
+    echo "Output method: buffered text writer"
+    echo "Warm-up runs per configuration: 1"
+    echo "Measured runs per configuration: 1"
+    echo "Status: development pilot only; not final graph evidence"
+} > "${META_FILE}"
+
+extract_value() {
+    local label="$1"
+    local data="$2"
+    printf '%s\n' "${data}" | awk -F': ' -v key="${label}" '$1 == key {print $2; exit}'
+}
+
+echo "----- Pure MPI baseline: 4 processes -----"
+srun --nodes=1 --ntasks=4 --cpus-per-task=4 ./task1_mpi "${N}" > /dev/null
+rm -f MPI_Primes.txt
+
+OUTPUT=$(srun --nodes=1 --ntasks=4 --cpus-per-task=4 ./task1_mpi "${N}")
+PRIME_COUNT=$(extract_value "Prime count" "${OUTPUT}")
+SEARCH_TIME=$(extract_value "Maximum parallel search time (s)" "${OUTPUT}")
+COLLECTION_TIME=$(extract_value "Maximum result collection time (s)" "${OUTPUT}")
+WRITE_TIME=$(extract_value "Prime file write time (s)" "${OUTPUT}")
+OVERALL_TIME=$(extract_value "Overall time (s)" "${OUTPUT}")
+
+echo "Open MPI,4,1,4,${PRIME_COUNT},${SEARCH_TIME},${COLLECTION_TIME},${WRITE_TIME},${OVERALL_TIME}" >> "${RAW_FILE}"
+echo "MPI baseline: Overall=${OVERALL_TIME}s PrimeCount=${PRIME_COUNT}"
+rm -f MPI_Primes.txt
+
+for T in "${THREADS[@]}"; do
+    export OMP_NUM_THREADS="${T}"
+
+    echo
+    echo "----- Hybrid: 4 MPI x ${T} OpenMP -----"
+    srun --nodes=1 --ntasks=4 --cpus-per-task=4 ./task2_hybrid "${N}" > /dev/null
+    rm -f Hybrid_Primes.txt
+
+    OUTPUT=$(srun --nodes=1 --ntasks=4 --cpus-per-task=4 ./task2_hybrid "${N}")
+
+    PRIME_COUNT=$(extract_value "Prime count" "${OUTPUT}")
+    ACTUAL_THREADS=$(extract_value "OpenMP threads per process" "${OUTPUT}")
+    TOTAL_WORKERS=$(extract_value "Total workers" "${OUTPUT}")
+    SEARCH_TIME=$(extract_value "Maximum hybrid search time (s)" "${OUTPUT}")
+    COLLECTION_TIME=$(extract_value "Maximum result collection time (s)" "${OUTPUT}")
+    WRITE_TIME=$(extract_value "Prime file write time (s)" "${OUTPUT}")
+    OVERALL_TIME=$(extract_value "Overall time (s)" "${OUTPUT}")
+
+    echo "Hybrid,4,${ACTUAL_THREADS},${TOTAL_WORKERS},${PRIME_COUNT},${SEARCH_TIME},${COLLECTION_TIME},${WRITE_TIME},${OVERALL_TIME}" >> "${RAW_FILE}"
+    echo "Hybrid 4x${ACTUAL_THREADS}: Overall=${OVERALL_TIME}s PrimeCount=${PRIME_COUNT}"
+
+    rm -f Hybrid_Primes.txt
+done
+
+echo
+echo "===== Task 2 / Graph 4 pilot complete ====="
+echo "Raw CSV: ${RAW_FILE}"
+echo "Metadata: ${META_FILE}"

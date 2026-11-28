@@ -1,0 +1,46 @@
+===== Graph 3 MPI oversubscription capability pilot =====
+Job ID: 147708
+Date: Sat Sep 19 13:44:32 AEST 2026
+Node(s): student-caas-n01
+Allocated MPI task slots: 16
+Allocated CPUs per task: 1
+Requested MPI processes for test: 32
+Fixed N: 1000000000
+Purpose: test 32 MPI processes sharing 16 allocated CPU cores on one node
+Status: development pilot only; not final graph evidence
+
+----- Warm-up -----
+
+----- Measured run 1 -----
+Prime search complete.
+N: 1000000000
+MPI processes: 32
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 50847534
+Base-prime time (s): 0.000071
+Maximum parallel search time (s): 0.167568
+Maximum result collection time (s): 0.693031
+Prime file write time (s): 1.792844
+Overall time (s): 2.721644
+Output file: MPI_Primes.txt
+Output lines: 50847534
+Sorted-order check: PASS
+
+----- Measured run 2 -----
+Prime search complete.
+N: 1000000000
+MPI processes: 32
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Prime count: 50847534
+Base-prime time (s): 0.000067
+Maximum parallel search time (s): 0.211266
+Maximum result collection time (s): 0.375491
+Prime file write time (s): 1.821418
+Overall time (s): 2.371822
+Output file: MPI_Primes.txt
+Output lines: 50847534
+Sorted-order check: PASS
+
+===== MPI 32-process oversubscription pilot complete =====

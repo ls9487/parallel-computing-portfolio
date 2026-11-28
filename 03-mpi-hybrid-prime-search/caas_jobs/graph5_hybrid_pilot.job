@@ -1,0 +1,92 @@
+#!/bin/bash
+#SBATCH --job-name=g5_hybrid_pilot
+#SBATCH --time=00:05:00
+#SBATCH --mem=8G
+#SBATCH --nodes=1
+#SBATCH --nodelist=student-caas-n01
+#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=4
+#SBATCH --partition=defq
+#SBATCH --output=graph5_hybrid_pilot_%j.out
+#SBATCH --error=graph5_hybrid_pilot_%j.err
+
+set -euo pipefail
+
+N=1000000000
+CONFIGS=("1 1" "2 2" "3 3" "4 4")
+
+RAW_FILE="graph5_hybrid_pilot_${SLURM_JOB_ID}.csv"
+META_FILE="graph5_hybrid_pilot_metadata_${SLURM_JOB_ID}.txt"
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+export OMP_DYNAMIC=FALSE
+export OMP_PROC_BIND=FALSE
+
+echo "===== Graph 5 Hybrid Pilot ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "Fixed N: ${N}"
+echo "Hybrid configurations: 1x1 2x2 3x3 4x4"
+echo "Status: development pilot only"
+echo
+
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic -fopenmp \
+    task2_lab2_final.c -lm -o task2_hybrid
+
+echo "n,MPI Processes,Threads Per Process,Total Workers,Prime Count,Search Time (s),Collection Time (s),File Write Time (s),Overall Time (s)" > "${RAW_FILE}"
+
+{
+    echo "Experiment: Graph 5 hybrid development pilot"
+    echo "Job ID: ${SLURM_JOB_ID}"
+    echo "Date: $(date)"
+    echo "Allocated node(s): ${SLURM_JOB_NODELIST}"
+    echo "CPU model: $(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -n 1)"
+    echo "Fixed N: ${N}"
+    echo "Hybrid configurations: 1x1 2x2 3x3 4x4"
+    echo "Total workers: 1 4 9 16"
+    echo "Segment size (odd candidates): 65536"
+    echo "MPI workload method: Block-Cyclic"
+    echo "Output method: buffered text writer"
+    echo "Warm-up runs per configuration: 1"
+    echo "Measured runs per configuration: 1"
+    echo "Status: development pilot only"
+} > "${META_FILE}"
+
+extract_value() {
+    local label="$1"
+    local data="$2"
+    printf '%s\n' "${data}" | awk -F': ' -v key="${label}" '$1 == key {print $2; exit}'
+}
+
+for CONFIG in "${CONFIGS[@]}"; do
+    read -r P T <<< "${CONFIG}"
+    TOTAL=$((P * T))
+    export OMP_NUM_THREADS="${T}"
+
+    echo
+    echo "----- Hybrid ${P} MPI x ${T} threads (${TOTAL} total workers) -----"
+
+    srun --nodes=1 --ntasks="${P}" --cpus-per-task="${T}" \
+        ./task2_hybrid "${N}" > /dev/null
+    rm -f Hybrid_Primes.txt
+
+    OUTPUT=$(srun --nodes=1 --ntasks="${P}" --cpus-per-task="${T}" \
+        ./task2_hybrid "${N}")
+
+    PRIME_COUNT=$(extract_value "Prime count" "${OUTPUT}")
+    SEARCH_TIME=$(extract_value "Maximum hybrid search time (s)" "${OUTPUT}")
+    COLLECTION_TIME=$(extract_value "Maximum result collection time (s)" "${OUTPUT}")
+    WRITE_TIME=$(extract_value "Prime file write time (s)" "${OUTPUT}")
+    OVERALL_TIME=$(extract_value "Overall time (s)" "${OUTPUT}")
+
+    echo "${N},${P},${T},${TOTAL},${PRIME_COUNT},${SEARCH_TIME},${COLLECTION_TIME},${WRITE_TIME},${OVERALL_TIME}" >> "${RAW_FILE}"
+    echo "Hybrid ${P}x${T}: Overall=${OVERALL_TIME}s PrimeCount=${PRIME_COUNT}"
+
+    rm -f Hybrid_Primes.txt
+done
+
+echo
+echo "===== Graph 5 hybrid pilot complete ====="
+echo "Raw CSV: ${RAW_FILE}"
+echo "Metadata: ${META_FILE}"

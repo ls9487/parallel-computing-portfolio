@@ -1,0 +1,211 @@
+#!/bin/bash
+#SBATCH --job-name=g4_formal
+#SBATCH --time=00:10:00
+#SBATCH --mem=8G
+#SBATCH --nodes=1
+#SBATCH --nodelist=student-caas-n01
+#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=4
+#SBATCH --partition=defq
+#SBATCH --output=graph4_formal_%j.out
+#SBATCH --error=graph4_formal_%j.err
+
+set -euo pipefail
+
+N=1000000000
+MPI_PROCESSES=4
+MEASURED_RUNS=6
+CONFIGS=(serial mpi h1 h2 h4 h8)
+
+RAW_FILE="graph4_raw_${SLURM_JOB_ID}.csv"
+META_FILE="graph4_metadata_${SLURM_JOB_ID}.txt"
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+
+export OMP_DYNAMIC=FALSE
+export OMP_PROC_BIND=FALSE
+
+echo "===== Graph 4 Formal Experiment ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "Fixed N: ${N}"
+echo "Fixed MPI processes for MPI/hybrid: ${MPI_PROCESSES}"
+echo "Hybrid threads per process: 1 2 4 8"
+echo "Physical CPU cores available to job: 16"
+echo
+
+gcc -O3 -std=c11 -Wall -Wextra -Wpedantic \
+    serial_segmented_sieve_fastio.c -lm -o serial_segmented_sieve
+
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic \
+    task1_fastio_final.c -lm -o task1_mpi
+
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic -fopenmp \
+    task2_lab2_final.c -lm -o task2_hybrid
+
+echo "n,Run,Execution Position,Implementation,MPI Processes,Threads Per Process,Total Workers,Prime Count,Search Time (s),Collection Time (s),File Write Time (s),Overall Time (s)" > "${RAW_FILE}"
+
+{
+    echo "Experiment: Graph 4 formal hybrid-vs-MPI empirical speedup"
+    echo "Job ID: ${SLURM_JOB_ID}"
+    echo "Date: $(date)"
+    echo "Allocated node(s): ${SLURM_JOB_NODELIST}"
+    echo "CPU model: $(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -n 1)"
+    echo "Compiler: $(mpicc --version | head -n 1)"
+    echo "C compiler flags: -O3 -std=c11 -Wall -Wextra -Wpedantic"
+    echo "Hybrid extra compiler flag: -fopenmp"
+    echo "Fixed N: ${N}"
+    echo "Fixed MPI processes: ${MPI_PROCESSES}"
+    echo "Hybrid threads per MPI process: 1 2 4 8"
+    echo "Hybrid total workers: 4 8 16 32"
+    echo "Physical CPU cores available to job: 16"
+    echo "Hybrid 4x8: intentional oversubscription, 32 software threads on 16 physical cores"
+    echo "Segment size (odd candidates): 65536"
+    echo "MPI workload method: Block-Cyclic"
+    echo "Output method: buffered text writer"
+    echo "Warm-up runs per configuration: 1"
+    echo "Measured runs per configuration: ${MEASURED_RUNS}"
+    echo "Execution-order control: cyclic rotation across 6 configurations"
+    echo "Each configuration appears once in each execution position 1-6"
+    echo "Empirical speedup baseline: serial overall wall-clock time at the same N"
+    echo "Measured metric: overall wall-clock time"
+    echo "Status: official Graph 4 evidence"
+} > "${META_FILE}"
+
+extract_value() {
+    local label="$1"
+    local data="$2"
+    printf '%s\n' "${data}" | awk -F': ' -v key="${label}" '$1 == key {print $2; exit}'
+}
+
+run_config() {
+    local config="$1"
+
+    case "${config}" in
+        serial)
+            srun --nodes=1 --ntasks=1 --cpus-per-task=1 \
+                ./serial_segmented_sieve "${N}"
+            ;;
+        mpi)
+            srun --nodes=1 --ntasks=4 --cpus-per-task=1 \
+                ./task1_mpi "${N}"
+            ;;
+        h1)
+            OMP_NUM_THREADS=1 srun --nodes=1 --ntasks=4 --cpus-per-task=1 \
+                ./task2_hybrid "${N}"
+            ;;
+        h2)
+            OMP_NUM_THREADS=2 srun --nodes=1 --ntasks=4 --cpus-per-task=2 \
+                ./task2_hybrid "${N}"
+            ;;
+        h4)
+            OMP_NUM_THREADS=4 srun --nodes=1 --ntasks=4 --cpus-per-task=4 \
+                ./task2_hybrid "${N}"
+            ;;
+        h8)
+            OMP_NUM_THREADS=8 srun --overcommit --nodes=1 --ntasks=4 --cpus-per-task=4 \
+                ./task2_hybrid "${N}"
+            ;;
+        *)
+            echo "Unknown configuration: ${config}" >&2
+            exit 1
+            ;;
+    esac
+}
+
+remove_output_file() {
+    local config="$1"
+    case "${config}" in
+        serial) rm -f Serial_Primes.txt ;;
+        mpi) rm -f MPI_Primes.txt ;;
+        h1|h2|h4|h8) rm -f Hybrid_Primes.txt ;;
+    esac
+}
+
+record_run() {
+    local config="$1"
+    local run="$2"
+    local position="$3"
+    local output="$4"
+
+    local implementation
+    local mpi_processes
+    local threads
+    local total_workers
+    local prime_count
+    local search_time
+    local collection_time
+    local write_time
+    local overall_time
+
+    case "${config}" in
+        serial)
+            implementation="Serial"
+            mpi_processes=""
+            threads=""
+            total_workers=1
+            prime_count=$(extract_value "Prime count" "${output}")
+            search_time=$(extract_value "Segmented search time (s)" "${output}")
+            collection_time=""
+            write_time=$(extract_value "Prime file write time (s)" "${output}")
+            overall_time=$(extract_value "Overall time (s)" "${output}")
+            ;;
+        mpi)
+            implementation="Open MPI"
+            mpi_processes=4
+            threads=""
+            total_workers=4
+            prime_count=$(extract_value "Prime count" "${output}")
+            search_time=$(extract_value "Maximum parallel search time (s)" "${output}")
+            collection_time=$(extract_value "Maximum result collection time (s)" "${output}")
+            write_time=$(extract_value "Prime file write time (s)" "${output}")
+            overall_time=$(extract_value "Overall time (s)" "${output}")
+            ;;
+        h1|h2|h4|h8)
+            implementation="Hybrid"
+            mpi_processes=$(extract_value "MPI processes" "${output}")
+            threads=$(extract_value "OpenMP threads per process" "${output}")
+            total_workers=$(extract_value "Total workers" "${output}")
+            prime_count=$(extract_value "Prime count" "${output}")
+            search_time=$(extract_value "Maximum hybrid search time (s)" "${output}")
+            collection_time=$(extract_value "Maximum result collection time (s)" "${output}")
+            write_time=$(extract_value "Prime file write time (s)" "${output}")
+            overall_time=$(extract_value "Overall time (s)" "${output}")
+            ;;
+    esac
+
+    echo "${N},${run},${position},${implementation},${mpi_processes},${threads},${total_workers},${prime_count},${search_time},${collection_time},${write_time},${overall_time}" >> "${RAW_FILE}"
+
+    echo "Run=${run} Position=${position} Config=${config} Overall=${overall_time}s PrimeCount=${prime_count}"
+}
+
+echo "===== Warm-ups ====="
+for CONFIG in "${CONFIGS[@]}"; do
+    echo "Warm-up: ${CONFIG}"
+    run_config "${CONFIG}" > /dev/null
+    remove_output_file "${CONFIG}"
+done
+
+COUNT=${#CONFIGS[@]}
+
+for RUN in $(seq 1 "${MEASURED_RUNS}"); do
+    OFFSET=$((RUN - 1))
+    echo
+    echo "===== Measured round ${RUN} ====="
+
+    for POS_ZERO in $(seq 0 $((COUNT - 1))); do
+        INDEX=$(((POS_ZERO + OFFSET) % COUNT))
+        CONFIG=${CONFIGS[$INDEX]}
+        POSITION=$((POS_ZERO + 1))
+
+        OUTPUT=$(run_config "${CONFIG}")
+        record_run "${CONFIG}" "${RUN}" "${POSITION}" "${OUTPUT}"
+        remove_output_file "${CONFIG}"
+    done
+done
+
+echo
+echo "===== Graph 4 formal experiment complete ====="
+echo "Raw CSV: ${RAW_FILE}"
+echo "Metadata: ${META_FILE}"

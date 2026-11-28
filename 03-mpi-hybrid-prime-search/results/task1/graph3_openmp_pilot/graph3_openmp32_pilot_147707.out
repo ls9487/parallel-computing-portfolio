@@ -1,0 +1,41 @@
+===== Graph 3 OpenMP oversubscription capability pilot =====
+Job ID: 147707
+Date: Sat Sep 19 13:44:10 AEST 2026
+Node(s): student-caas-n01
+Allocated CPUs: 16
+Requested OpenMP threads: 32
+Fixed N: 1000000000
+Purpose: test 32 software threads on 16 allocated CPU cores
+Status: development pilot only; not final graph evidence
+
+----- Warm-up -----
+
+----- Measured run 1 -----
+Prime search complete.
+N: 1000000000
+Prime count: 50847534
+OpenMP threads: 32
+Segment size (odd candidates): 65536
+Base-prime time (s): 0.000061
+Parallel segmented search time (s): 0.140330
+Prime file write time (s): 1.184947
+Computational time only (s): 0.140391
+Overall time (s): 2.161625
+Output lines: 50847534
+Sorted-order check: PASS
+
+----- Measured run 2 -----
+Prime search complete.
+N: 1000000000
+Prime count: 50847534
+OpenMP threads: 32
+Segment size (odd candidates): 65536
+Base-prime time (s): 0.000061
+Parallel segmented search time (s): 0.128833
+Prime file write time (s): 1.194319
+Computational time only (s): 0.128894
+Overall time (s): 2.094311
+Output lines: 50847534
+Sorted-order check: PASS
+
+===== OpenMP 32-thread oversubscription pilot complete =====

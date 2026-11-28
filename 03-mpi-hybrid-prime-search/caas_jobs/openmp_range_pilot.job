@@ -1,0 +1,33 @@
+#!/bin/bash
+#SBATCH --job-name=lab2_omp_range_pilot
+#SBATCH --time=00:05:00
+#SBATCH --mem=8G
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --partition=defq
+#SBATCH --output=openmp_range_pilot_%j.out
+#SBATCH --error=openmp_range_pilot_%j.err
+
+set -euo pipefail
+
+echo "===== OpenMP 16-thread common-range pilot ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Node(s): ${SLURM_JOB_NODELIST}"
+echo "Processes: ${SLURM_NTASKS}"
+echo "CPUs per task: ${SLURM_CPUS_PER_TASK}"
+echo "Pilot only - not final graph evidence."
+echo
+
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+export OMP_DYNAMIC=FALSE
+
+gcc -O3 -std=c11 -Wall -Wextra -Wpedantic -fopenmp \
+    openmp_segmented_sieve_fastio.c -lm -o openmp_segmented_sieve
+
+N_VALUES=(500000000 600000000 800000000 1000000000)
+
+for N in "${N_VALUES[@]}"; do
+    echo "===== N=${N} ====="
+    srun --ntasks=1 --cpus-per-task=16 ./openmp_segmented_sieve "${N}"
+    echo
+done

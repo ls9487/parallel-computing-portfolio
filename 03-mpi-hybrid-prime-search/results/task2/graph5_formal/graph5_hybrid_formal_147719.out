@@ -1,0 +1,64 @@
+===== Graph 5 Formal Hybrid Scaling =====
+Job ID: 147719
+Date: Sat Sep 19 14:59:31 AEST 2026
+Node(s): student-caas-n01
+Fixed N: 1000000000
+Hybrid configurations: 1x1 2x2 3x3 4x4
+
+===== Warm-ups =====
+Warm-up: 1 MPI x 1 threads
+Warm-up: 2 MPI x 2 threads
+Warm-up: 3 MPI x 3 threads
+Warm-up: 4 MPI x 4 threads
+
+===== Measured round 1 =====
+Run=1 Position=1 Hybrid=1x1 TotalWorkers=1 Overall=3.860377s
+Run=1 Position=2 Hybrid=2x2 TotalWorkers=4 Overall=3.033418s
+Run=1 Position=3 Hybrid=3x3 TotalWorkers=9 Overall=2.601948s
+Run=1 Position=4 Hybrid=4x4 TotalWorkers=16 Overall=2.415885s
+
+===== Measured round 2 =====
+Run=2 Position=1 Hybrid=2x2 TotalWorkers=4 Overall=2.768904s
+Run=2 Position=2 Hybrid=3x3 TotalWorkers=9 Overall=2.882662s
+Run=2 Position=3 Hybrid=4x4 TotalWorkers=16 Overall=2.818335s
+Run=2 Position=4 Hybrid=1x1 TotalWorkers=1 Overall=3.684684s
+
+===== Measured round 3 =====
+Run=3 Position=1 Hybrid=3x3 TotalWorkers=9 Overall=2.592674s
+Run=3 Position=2 Hybrid=4x4 TotalWorkers=16 Overall=2.685937s
+Run=3 Position=3 Hybrid=1x1 TotalWorkers=1 Overall=3.671879s
+Run=3 Position=4 Hybrid=2x2 TotalWorkers=4 Overall=2.718562s
+
+===== Measured round 4 =====
+Run=4 Position=1 Hybrid=4x4 TotalWorkers=16 Overall=2.821333s
+Run=4 Position=2 Hybrid=1x1 TotalWorkers=1 Overall=3.990078s
+Run=4 Position=3 Hybrid=2x2 TotalWorkers=4 Overall=2.891995s
+Run=4 Position=4 Hybrid=3x3 TotalWorkers=9 Overall=2.470049s
+
+===== Measured round 5 =====
+Run=5 Position=1 Hybrid=1x1 TotalWorkers=1 Overall=4.108282s
+Run=5 Position=2 Hybrid=2x2 TotalWorkers=4 Overall=3.006006s
+Run=5 Position=3 Hybrid=3x3 TotalWorkers=9 Overall=2.685949s
+Run=5 Position=4 Hybrid=4x4 TotalWorkers=16 Overall=2.695181s
+
+===== Measured round 6 =====
+Run=6 Position=1 Hybrid=2x2 TotalWorkers=4 Overall=2.849057s
+Run=6 Position=2 Hybrid=3x3 TotalWorkers=9 Overall=2.783025s
+Run=6 Position=3 Hybrid=4x4 TotalWorkers=16 Overall=2.619375s
+Run=6 Position=4 Hybrid=1x1 TotalWorkers=1 Overall=4.118631s
+
+===== Measured round 7 =====
+Run=7 Position=1 Hybrid=3x3 TotalWorkers=9 Overall=2.442699s
+Run=7 Position=2 Hybrid=4x4 TotalWorkers=16 Overall=2.655792s
+Run=7 Position=3 Hybrid=1x1 TotalWorkers=1 Overall=3.739052s
+Run=7 Position=4 Hybrid=2x2 TotalWorkers=4 Overall=3.115227s
+
+===== Measured round 8 =====
+Run=8 Position=1 Hybrid=4x4 TotalWorkers=16 Overall=2.550663s
+Run=8 Position=2 Hybrid=1x1 TotalWorkers=1 Overall=3.897325s
+Run=8 Position=3 Hybrid=2x2 TotalWorkers=4 Overall=2.658852s
+Run=8 Position=4 Hybrid=3x3 TotalWorkers=9 Overall=2.367505s
+
+===== Graph 5 hybrid scaling complete =====
+Raw CSV: graph5_hybrid_raw_147719.csv
+Metadata: graph5_hybrid_metadata_147719.txt

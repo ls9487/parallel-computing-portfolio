@@ -1,0 +1,19 @@
+Experiment: Graph 3 formal Open MPI process scaling
+Job ID: 147711
+Date: Sat Sep 19 13:58:13 AEST 2026
+Allocated node(s): student-caas-n01
+CPU model: AMD EPYC 7763 64-Core Processor
+Compiler: gcc (GCC) 11.2.0
+Compiler flags: -O3 -std=c11 -Wall -Wextra -Wpedantic
+Fixed N: 1000000000
+Physical CPU cores allocated: 16
+MPI processes tested: 1 2 4 8 16 32
+Oversubscription point: 32 MPI processes on 16 allocated CPU cores using srun --overcommit
+Workload method: Block-Cyclic
+Segment size (odd candidates): 65536
+Output method: buffered text writer
+Warm-up runs per process count: 1
+Measured runs per process count: 6
+Execution-order control: cyclic rotation; each process count appears once in each execution position
+Measured metric: overall wall-clock time
+Status: official Graph 3 evidence

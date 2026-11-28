@@ -1,0 +1,67 @@
+===== Graph 3 Formal OpenMP Scaling =====
+Job ID: 147710
+Date: Sat Sep 19 13:56:21 AEST 2026
+Node(s): student-caas-n01
+Allocated CPU cores: 16
+Fixed N: 1000000000
+Threads tested: 1 2 4 8 16 32
+
+===== Warm-ups =====
+Warm-up: 1 threads
+Warm-up: 2 threads
+Warm-up: 4 threads
+Warm-up: 8 threads
+Warm-up: 16 threads
+Warm-up: 32 threads
+
+===== Measured round 1 =====
+Run=1 Position=1 Threads=1 Overall=3.456022s
+Run=1 Position=2 Threads=2 Overall=2.699551s
+Run=1 Position=3 Threads=4 Overall=2.370761s
+Run=1 Position=4 Threads=8 Overall=2.142498s
+Run=1 Position=5 Threads=16 Overall=2.052271s
+Run=1 Position=6 Threads=32 Overall=2.235265s
+
+===== Measured round 2 =====
+Run=2 Position=1 Threads=2 Overall=2.738037s
+Run=2 Position=2 Threads=4 Overall=2.349846s
+Run=2 Position=3 Threads=8 Overall=2.204671s
+Run=2 Position=4 Threads=16 Overall=2.057204s
+Run=2 Position=5 Threads=32 Overall=2.081697s
+Run=2 Position=6 Threads=1 Overall=3.452088s
+
+===== Measured round 3 =====
+Run=3 Position=1 Threads=4 Overall=2.326429s
+Run=3 Position=2 Threads=8 Overall=2.141727s
+Run=3 Position=3 Threads=16 Overall=2.086706s
+Run=3 Position=4 Threads=32 Overall=2.192967s
+Run=3 Position=5 Threads=1 Overall=3.538707s
+Run=3 Position=6 Threads=2 Overall=2.824221s
+
+===== Measured round 4 =====
+Run=4 Position=1 Threads=8 Overall=2.166427s
+Run=4 Position=2 Threads=16 Overall=2.048898s
+Run=4 Position=3 Threads=32 Overall=2.078763s
+Run=4 Position=4 Threads=1 Overall=3.442199s
+Run=4 Position=5 Threads=2 Overall=2.740503s
+Run=4 Position=6 Threads=4 Overall=2.335427s
+
+===== Measured round 5 =====
+Run=5 Position=1 Threads=16 Overall=2.081203s
+Run=5 Position=2 Threads=32 Overall=2.090090s
+Run=5 Position=3 Threads=1 Overall=3.447306s
+Run=5 Position=4 Threads=2 Overall=2.717264s
+Run=5 Position=5 Threads=4 Overall=2.371327s
+Run=5 Position=6 Threads=8 Overall=2.218016s
+
+===== Measured round 6 =====
+Run=6 Position=1 Threads=32 Overall=2.087682s
+Run=6 Position=2 Threads=1 Overall=3.477536s
+Run=6 Position=3 Threads=2 Overall=2.698847s
+Run=6 Position=4 Threads=4 Overall=2.342898s
+Run=6 Position=5 Threads=8 Overall=2.222945s
+Run=6 Position=6 Threads=16 Overall=2.046154s
+
+===== Graph 3 OpenMP scaling complete =====
+Raw CSV: graph3_openmp_raw_147710.csv
+Metadata: graph3_openmp_metadata_147710.txt

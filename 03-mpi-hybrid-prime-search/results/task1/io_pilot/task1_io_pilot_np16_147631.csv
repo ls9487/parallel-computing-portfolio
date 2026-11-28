@@ -1,0 +1,13 @@
+N,Version,Run,Execution Position,Prime File Write Time (s),Overall Time (s)
+300000000,Original-fprintf,1,1,1.380950,1.440078
+300000000,Buffered-fastio,1,2,0.704604,0.766588
+300000000,Buffered-fastio,2,1,0.657718,0.717329
+300000000,Original-fprintf,2,2,1.271369,1.340582
+300000000,Original-fprintf,3,1,1.265150,1.324575
+300000000,Buffered-fastio,3,2,0.665434,0.725234
+500000000,Original-fprintf,1,1,2.108239,2.207073
+500000000,Buffered-fastio,1,2,0.959013,1.056565
+500000000,Buffered-fastio,2,1,1.020392,1.117029
+500000000,Original-fprintf,2,2,2.190350,2.288908
+500000000,Original-fprintf,3,1,2.482138,2.605809
+500000000,Buffered-fastio,3,2,1.318873,1.415792

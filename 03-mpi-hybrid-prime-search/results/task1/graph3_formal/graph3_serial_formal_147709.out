@@ -1,0 +1,17 @@
+===== Graph 3 Formal Serial Baseline =====
+Job ID: 147709
+Date: Sat Sep 19 13:55:53 AEST 2026
+Node(s): student-caas-n01
+Fixed N: 1000000000
+
+----- Warm-up -----
+Run=1 Overall=3.574280s PrimeCount=50847534
+Run=2 Overall=3.602594s PrimeCount=50847534
+Run=3 Overall=3.620128s PrimeCount=50847534
+Run=4 Overall=3.871112s PrimeCount=50847534
+Run=5 Overall=3.854750s PrimeCount=50847534
+Run=6 Overall=3.618439s PrimeCount=50847534
+
+===== Graph 3 serial baseline complete =====
+Raw CSV: graph3_serial_raw_147709.csv
+Metadata: graph3_serial_metadata_147709.txt

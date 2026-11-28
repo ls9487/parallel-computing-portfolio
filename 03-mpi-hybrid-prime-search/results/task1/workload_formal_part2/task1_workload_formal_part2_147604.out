@@ -1,0 +1,139 @@
+===== FIT3143 Lab 2 Task 1 Formal Workload-Distribution Experiment =====
+Job ID: 147604
+Date: Sat Sep 19 00:47:24 AEST 2026
+Allocated nodes: student-caas-n01
+MPI processes: 4
+CPUs per task: 1
+unsigned long bits: 64
+Nodes used:
+student-caas-n01
+
+===== Compile =====
+
+===== Warm-up + measured runs =====
+Part 2; 10 N values
+
+----- N=8000000000 (global index 10) -----
+N=8000000000 Method=Block-Cyclic Run=1 Position=1 Overall=1.913423s Imbalance=1.000795 CV=0.058337%
+N=8000000000 Method=Contiguous Run=1 Position=2 Overall=2.041893s Imbalance=1.073888 CV=7.111807%
+N=8000000000 Method=Contiguous Run=2 Position=1 Overall=2.060318s Imbalance=1.076988 CV=7.207727%
+N=8000000000 Method=Block-Cyclic Run=2 Position=2 Overall=1.942897s Imbalance=1.003264 CV=0.194436%
+N=8000000000 Method=Block-Cyclic Run=3 Position=1 Overall=1.910716s Imbalance=1.003374 CV=0.244177%
+N=8000000000 Method=Contiguous Run=3 Position=2 Overall=2.058762s Imbalance=1.071494 CV=7.114366%
+N=8000000000 Method=Contiguous Run=4 Position=1 Overall=2.049816s Imbalance=1.077268 CV=7.162841%
+N=8000000000 Method=Block-Cyclic Run=4 Position=2 Overall=1.931378s Imbalance=1.004994 CV=0.299851%
+N=8000000000 Method=Block-Cyclic Run=5 Position=1 Overall=1.924344s Imbalance=1.003272 CV=0.284816%
+N=8000000000 Method=Contiguous Run=5 Position=2 Overall=2.047283s Imbalance=1.069617 CV=6.705257%
+
+----- N=8200000000 (global index 11) -----
+N=8200000000 Method=Contiguous Run=1 Position=1 Overall=2.106440s Imbalance=1.074947 CV=7.207496%
+N=8200000000 Method=Block-Cyclic Run=1 Position=2 Overall=1.970685s Imbalance=1.002244 CV=0.202637%
+N=8200000000 Method=Block-Cyclic Run=2 Position=1 Overall=2.479147s Imbalance=1.066313 CV=8.350836%
+N=8200000000 Method=Contiguous Run=2 Position=2 Overall=2.385721s Imbalance=1.054613 CV=4.156180%
+N=8200000000 Method=Contiguous Run=3 Position=1 Overall=2.188796s Imbalance=1.102022 CV=8.349431%
+N=8200000000 Method=Block-Cyclic Run=3 Position=2 Overall=1.956846s Imbalance=1.001035 CV=0.087882%
+N=8200000000 Method=Block-Cyclic Run=4 Position=1 Overall=1.957639s Imbalance=1.000962 CV=0.066490%
+N=8200000000 Method=Contiguous Run=4 Position=2 Overall=2.104135s Imbalance=1.063720 CV=7.553507%
+N=8200000000 Method=Contiguous Run=5 Position=1 Overall=2.096499s Imbalance=1.071412 CV=7.060858%
+N=8200000000 Method=Block-Cyclic Run=5 Position=2 Overall=1.967868s Imbalance=1.001082 CV=0.083249%
+
+----- N=8400000000 (global index 12) -----
+N=8400000000 Method=Block-Cyclic Run=1 Position=1 Overall=2.023350s Imbalance=1.004337 CV=0.287282%
+N=8400000000 Method=Contiguous Run=1 Position=2 Overall=2.170429s Imbalance=1.074118 CV=7.128299%
+N=8400000000 Method=Contiguous Run=2 Position=1 Overall=2.154280s Imbalance=1.072863 CV=7.047630%
+N=8400000000 Method=Block-Cyclic Run=2 Position=2 Overall=2.010204s Imbalance=1.001587 CV=0.134962%
+N=8400000000 Method=Block-Cyclic Run=3 Position=1 Overall=2.032091s Imbalance=1.009073 CV=0.524211%
+N=8400000000 Method=Contiguous Run=3 Position=2 Overall=2.156194s Imbalance=1.073544 CV=7.071742%
+N=8400000000 Method=Contiguous Run=4 Position=1 Overall=2.156281s Imbalance=1.072932 CV=7.018234%
+N=8400000000 Method=Block-Cyclic Run=4 Position=2 Overall=2.073328s Imbalance=1.011928 CV=0.708889%
+N=8400000000 Method=Block-Cyclic Run=5 Position=1 Overall=2.032990s Imbalance=1.004322 CV=0.525690%
+N=8400000000 Method=Contiguous Run=5 Position=2 Overall=2.159034s Imbalance=1.065656 CV=7.347175%
+
+----- N=8600000000 (global index 13) -----
+N=8600000000 Method=Contiguous Run=1 Position=1 Overall=2.232247s Imbalance=1.072564 CV=7.002838%
+N=8600000000 Method=Block-Cyclic Run=1 Position=2 Overall=2.151356s Imbalance=1.016954 CV=0.983498%
+N=8600000000 Method=Block-Cyclic Run=2 Position=1 Overall=2.067220s Imbalance=1.002006 CV=0.141748%
+N=8600000000 Method=Contiguous Run=2 Position=2 Overall=2.227757s Imbalance=1.074341 CV=7.073353%
+N=8600000000 Method=Contiguous Run=3 Position=1 Overall=2.214776s Imbalance=1.073364 CV=7.136405%
+N=8600000000 Method=Block-Cyclic Run=3 Position=2 Overall=2.101261s Imbalance=1.002807 CV=0.186719%
+N=8600000000 Method=Block-Cyclic Run=4 Position=1 Overall=2.067741s Imbalance=1.002631 CV=0.157201%
+N=8600000000 Method=Contiguous Run=4 Position=2 Overall=2.255488s Imbalance=1.074568 CV=7.208199%
+N=8600000000 Method=Contiguous Run=5 Position=1 Overall=2.215829s Imbalance=1.070266 CV=7.156340%
+N=8600000000 Method=Block-Cyclic Run=5 Position=2 Overall=2.063560s Imbalance=1.001707 CV=0.126667%
+
+----- N=8800000000 (global index 14) -----
+N=8800000000 Method=Block-Cyclic Run=1 Position=1 Overall=2.118070s Imbalance=1.001801 CV=0.124566%
+N=8800000000 Method=Contiguous Run=1 Position=2 Overall=2.313630s Imbalance=1.075687 CV=7.090321%
+N=8800000000 Method=Contiguous Run=2 Position=1 Overall=2.276199s Imbalance=1.074747 CV=7.048707%
+N=8800000000 Method=Block-Cyclic Run=2 Position=2 Overall=2.137700s Imbalance=1.005366 CV=0.317344%
+N=8800000000 Method=Block-Cyclic Run=3 Position=1 Overall=2.118285s Imbalance=1.001789 CV=0.134108%
+N=8800000000 Method=Contiguous Run=3 Position=2 Overall=2.326381s Imbalance=1.072626 CV=7.021128%
+N=8800000000 Method=Contiguous Run=4 Position=1 Overall=2.278393s Imbalance=1.071435 CV=7.093662%
+N=8800000000 Method=Block-Cyclic Run=4 Position=2 Overall=2.143577s Imbalance=1.001616 CV=0.125754%
+N=8800000000 Method=Block-Cyclic Run=5 Position=1 Overall=2.139545s Imbalance=1.000693 CV=0.073742%
+N=8800000000 Method=Contiguous Run=5 Position=2 Overall=2.289710s Imbalance=1.071967 CV=6.622552%
+
+----- N=9000000000 (global index 15) -----
+N=9000000000 Method=Contiguous Run=1 Position=1 Overall=2.362393s Imbalance=1.081917 CV=7.227994%
+N=9000000000 Method=Block-Cyclic Run=1 Position=2 Overall=2.178228s Imbalance=1.002023 CV=0.124486%
+N=9000000000 Method=Block-Cyclic Run=2 Position=1 Overall=2.171162s Imbalance=1.000873 CV=0.063095%
+N=9000000000 Method=Contiguous Run=2 Position=2 Overall=2.330431s Imbalance=1.074746 CV=7.005523%
+N=9000000000 Method=Contiguous Run=3 Position=1 Overall=2.337560s Imbalance=1.077021 CV=7.179882%
+N=9000000000 Method=Block-Cyclic Run=3 Position=2 Overall=2.170314s Imbalance=1.001048 CV=0.075618%
+N=9000000000 Method=Block-Cyclic Run=4 Position=1 Overall=2.182136s Imbalance=1.002325 CV=0.236874%
+N=9000000000 Method=Contiguous Run=4 Position=2 Overall=2.339183s Imbalance=1.075625 CV=7.156413%
+N=9000000000 Method=Contiguous Run=5 Position=1 Overall=2.335515s Imbalance=1.075182 CV=7.196119%
+N=9000000000 Method=Block-Cyclic Run=5 Position=2 Overall=2.220703s Imbalance=1.003353 CV=0.212181%
+
+----- N=9200000000 (global index 16) -----
+N=9200000000 Method=Block-Cyclic Run=1 Position=1 Overall=2.236482s Imbalance=1.004242 CV=0.254846%
+N=9200000000 Method=Contiguous Run=1 Position=2 Overall=2.414196s Imbalance=1.070927 CV=8.019556%
+N=9200000000 Method=Contiguous Run=2 Position=1 Overall=2.399013s Imbalance=1.076734 CV=7.194472%
+N=9200000000 Method=Block-Cyclic Run=2 Position=2 Overall=2.229554s Imbalance=1.000947 CV=0.100957%
+N=9200000000 Method=Block-Cyclic Run=3 Position=1 Overall=2.236860s Imbalance=1.003640 CV=0.213994%
+N=9200000000 Method=Contiguous Run=3 Position=2 Overall=2.408859s Imbalance=1.075113 CV=7.118585%
+N=9200000000 Method=Contiguous Run=4 Position=1 Overall=2.434391s Imbalance=1.079322 CV=7.279583%
+N=9200000000 Method=Block-Cyclic Run=4 Position=2 Overall=2.731821s Imbalance=1.153025 CV=8.847926%
+N=9200000000 Method=Block-Cyclic Run=5 Position=1 Overall=2.269310s Imbalance=1.005819 CV=0.338649%
+N=9200000000 Method=Contiguous Run=5 Position=2 Overall=2.404287s Imbalance=1.075852 CV=7.260902%
+
+----- N=9400000000 (global index 17) -----
+N=9400000000 Method=Contiguous Run=1 Position=1 Overall=2.461342s Imbalance=1.077569 CV=7.215673%
+N=9400000000 Method=Block-Cyclic Run=1 Position=2 Overall=2.286620s Imbalance=1.002418 CV=0.142860%
+N=9400000000 Method=Block-Cyclic Run=2 Position=1 Overall=2.285920s Imbalance=1.002166 CV=0.170885%
+N=9400000000 Method=Contiguous Run=2 Position=2 Overall=2.464936s Imbalance=1.076821 CV=7.246848%
+N=9400000000 Method=Contiguous Run=3 Position=1 Overall=2.455698s Imbalance=1.072876 CV=7.299621%
+N=9400000000 Method=Block-Cyclic Run=3 Position=2 Overall=3.062992s Imbalance=1.237205 CV=13.695980%
+N=9400000000 Method=Block-Cyclic Run=4 Position=1 Overall=2.715073s Imbalance=1.119994 CV=7.244685%
+N=9400000000 Method=Contiguous Run=4 Position=2 Overall=2.456658s Imbalance=1.074916 CV=7.082808%
+N=9400000000 Method=Contiguous Run=5 Position=1 Overall=2.468585s Imbalance=1.075702 CV=7.062082%
+N=9400000000 Method=Block-Cyclic Run=5 Position=2 Overall=2.282151s Imbalance=1.000944 CV=0.075926%
+
+----- N=9600000000 (global index 18) -----
+N=9600000000 Method=Block-Cyclic Run=1 Position=1 Overall=2.338552s Imbalance=1.001066 CV=0.081598%
+N=9600000000 Method=Contiguous Run=1 Position=2 Overall=2.519957s Imbalance=1.078717 CV=7.241859%
+N=9600000000 Method=Contiguous Run=2 Position=1 Overall=2.518484s Imbalance=1.078368 CV=7.252073%
+N=9600000000 Method=Block-Cyclic Run=2 Position=2 Overall=2.338481s Imbalance=1.002105 CV=0.128414%
+N=9600000000 Method=Block-Cyclic Run=3 Position=1 Overall=2.338116s Imbalance=1.000668 CV=0.057600%
+N=9600000000 Method=Contiguous Run=3 Position=2 Overall=2.516309s Imbalance=1.075895 CV=7.193521%
+N=9600000000 Method=Contiguous Run=4 Position=1 Overall=2.517319s Imbalance=1.077632 CV=7.205709%
+N=9600000000 Method=Block-Cyclic Run=4 Position=2 Overall=2.336222s Imbalance=1.001403 CV=0.093128%
+N=9600000000 Method=Block-Cyclic Run=5 Position=1 Overall=2.334072s Imbalance=1.000561 CV=0.048852%
+N=9600000000 Method=Contiguous Run=5 Position=2 Overall=2.520564s Imbalance=1.078297 CV=7.205464%
+
+----- N=9800000000 (global index 19) -----
+N=9800000000 Method=Contiguous Run=1 Position=1 Overall=2.578862s Imbalance=1.079171 CV=7.259133%
+N=9800000000 Method=Block-Cyclic Run=1 Position=2 Overall=2.392373s Imbalance=1.001293 CV=0.104406%
+N=9800000000 Method=Block-Cyclic Run=2 Position=1 Overall=2.392676s Imbalance=1.001800 CV=0.117722%
+N=9800000000 Method=Contiguous Run=2 Position=2 Overall=2.579404s Imbalance=1.079715 CV=7.233761%
+N=9800000000 Method=Contiguous Run=3 Position=1 Overall=2.577445s Imbalance=1.077451 CV=7.255635%
+N=9800000000 Method=Block-Cyclic Run=3 Position=2 Overall=2.394782s Imbalance=1.002469 CV=0.158811%
+N=9800000000 Method=Block-Cyclic Run=4 Position=1 Overall=2.393433s Imbalance=1.002102 CV=0.129898%
+N=9800000000 Method=Contiguous Run=4 Position=2 Overall=2.579443s Imbalance=1.079648 CV=7.198663%
+N=9800000000 Method=Contiguous Run=5 Position=1 Overall=2.582172s Imbalance=1.080191 CV=7.263805%
+N=9800000000 Method=Block-Cyclic Run=5 Position=2 Overall=2.403165s Imbalance=1.001418 CV=0.127977%
+
+===== Part 2 complete =====
+Raw measured-run CSV: task1_workload_formal_part2_raw_147604.csv
+Per-rank evidence CSV: task1_workload_formal_part2_rank_147604.csv
+Metadata: task1_workload_formal_part2_metadata_147604.txt

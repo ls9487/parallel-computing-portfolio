@@ -1,0 +1,2 @@
+Implementation,n,MPI Processes,Threads Per Process,Total Workers,Nodes,Prime Count,Overall Time (s)
+Hybrid,1000000000,8,4,32,2,50847534,2.667013

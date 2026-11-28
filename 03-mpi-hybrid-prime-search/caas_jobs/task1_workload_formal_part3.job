@@ -1,0 +1,140 @@
+#!/bin/bash
+#SBATCH --job-name=t1_workload_p3
+#SBATCH --time=00:10:00
+#SBATCH --mem=8G
+#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=1
+#SBATCH --ntasks-per-node=4
+#SBATCH --partition=defq
+#SBATCH --output=task1_workload_formal_part3_%j.out
+#SBATCH --error=task1_workload_formal_part3_%j.err
+
+set -euo pipefail
+
+module load openmpi/4.1.5-gcc-11.2.0-ux65npg
+
+echo "===== FIT3143 Lab 2 Task 1 Formal Workload-Distribution Experiment ====="
+echo "Job ID: ${SLURM_JOB_ID}"
+echo "Date: $(date)"
+echo "Allocated nodes: ${SLURM_JOB_NODELIST}"
+echo "MPI processes: ${SLURM_NTASKS}"
+echo "CPUs per task: ${SLURM_CPUS_PER_TASK}"
+echo "unsigned long bits: $(getconf LONG_BIT)"
+echo "Nodes used:"
+scontrol show hostnames "${SLURM_JOB_NODELIST}"
+echo
+
+echo "===== Compile ====="
+mpicc -O3 -std=c11 -Wall -Wextra -Wpedantic task1_experiment.c -lm -o task1_experiment
+echo
+
+PART=3
+START_INDEX=20
+N_VALUES=(10000000000 10200000000 10400000000 10600000000 10800000000 11000000000 11200000000 11400000000 11600000000 11800000000)
+
+RAW_FILE="task1_workload_formal_part${PART}_raw_${SLURM_JOB_ID}.csv"
+RANK_FILE="task1_workload_formal_part${PART}_rank_${SLURM_JOB_ID}.csv"
+META_FILE="task1_workload_formal_part${PART}_metadata_${SLURM_JOB_ID}.txt"
+
+echo "n,Method,Run,Execution Position,Prime Count,Base Prime Time (s),Experiment Overall Time (s),Min Rank Compute Time (s),Mean Rank Compute Time (s),Max Rank Compute Time (s),Compute Imbalance Ratio,Compute Time CV (%)" > "${RAW_FILE}"
+echo "n,Method,Run,Execution Position,Rank,Odd Candidates,Local Primes,Compute Time (s)" > "${RANK_FILE}"
+
+{
+    echo "Experiment: Formal MPI workload-distribution comparison"
+    echo "Part: ${PART} of 3"
+    echo "Job ID: ${SLURM_JOB_ID}"
+    echo "Date: $(date)"
+    echo "Allocated nodes: ${SLURM_JOB_NODELIST}"
+    echo "MPI processes: ${SLURM_NTASKS}"
+    echo "CPUs per task: ${SLURM_CPUS_PER_TASK}"
+    echo "MPI processes per node: 4"
+    echo "Segment size (odd candidates): 65536"
+    echo "Measured runs per configuration: 5"
+    echo "Warm-up runs per configuration: 1"
+    echo "Methods: Contiguous; Block-Cyclic"
+    echo "Execution-order control: method order alternates by global N index and run number"
+    echo "Overall formal N range: 6000000000 to 11800000000"
+    echo "Overall N step: 200000000"
+    echo "Overall number of N values: 30"
+    echo "This part N values: ${N_VALUES[*]}"
+} > "${META_FILE}"
+
+extract_value() {
+    local label="$1"
+    local data="$2"
+    printf '%s\n' "${data}" | awk -F': ' -v key="${label}" '$1 == key {print $2; exit}'
+}
+
+run_measured() {
+    local N="$1"
+    local METHOD="$2"
+    local RUN="$3"
+    local POSITION="$4"
+    local METHOD_NAME
+    local OUTPUT
+    local PRIME_COUNT BASE_TIME OVERALL MIN_TIME MEAN_TIME MAX_TIME IMBALANCE CV
+
+    if [ "${METHOD}" -eq 0 ]; then
+        METHOD_NAME="Contiguous"
+    else
+        METHOD_NAME="Block-Cyclic"
+    fi
+
+    OUTPUT=$(srun --ntasks=4 ./task1_experiment "${N}" "${METHOD}")
+
+    PRIME_COUNT=$(extract_value "Prime count" "${OUTPUT}")
+    BASE_TIME=$(extract_value "Base-prime time (s)" "${OUTPUT}")
+    OVERALL=$(extract_value "Experiment overall time (s)" "${OUTPUT}")
+    MIN_TIME=$(extract_value "Minimum rank compute time (s)" "${OUTPUT}")
+    MEAN_TIME=$(extract_value "Mean rank compute time (s)" "${OUTPUT}")
+    MAX_TIME=$(extract_value "Maximum rank compute time (s)" "${OUTPUT}")
+    IMBALANCE=$(extract_value "Compute imbalance ratio (max/mean)" "${OUTPUT}")
+    CV=$(extract_value "Compute-time CV (%)" "${OUTPUT}")
+
+    echo "${N},${METHOD_NAME},${RUN},${POSITION},${PRIME_COUNT},${BASE_TIME},${OVERALL},${MIN_TIME},${MEAN_TIME},${MAX_TIME},${IMBALANCE},${CV}" >> "${RAW_FILE}"
+
+    printf '%s\n' "${OUTPUT}" | awk -v n="${N}" -v method="${METHOD_NAME}" -v run="${RUN}" -v pos="${POSITION}" '
+        /^Rank,Odd Candidates,Local Primes,Compute Time \(s\)$/ {capture=1; next}
+        capture && /^[0-9]+,/ {print n "," method "," run "," pos "," $0}
+    ' >> "${RANK_FILE}"
+
+    echo "N=${N} Method=${METHOD_NAME} Run=${RUN} Position=${POSITION} Overall=${OVERALL}s Imbalance=${IMBALANCE} CV=${CV}%"
+}
+
+echo "===== Warm-up + measured runs ====="
+echo "Part ${PART}; ${#N_VALUES[@]} N values"
+
+for LOCAL_INDEX in "${!N_VALUES[@]}"; do
+    N="${N_VALUES[$LOCAL_INDEX]}"
+    GLOBAL_INDEX=$((START_INDEX + LOCAL_INDEX))
+
+    echo
+    echo "----- N=${N} (global index ${GLOBAL_INDEX}) -----"
+
+    # One warm-up per method. The order alternates by N index.
+    if (( GLOBAL_INDEX % 2 == 0 )); then
+        srun --ntasks=4 ./task1_experiment "${N}" 0 > /dev/null
+        srun --ntasks=4 ./task1_experiment "${N}" 1 > /dev/null
+    else
+        srun --ntasks=4 ./task1_experiment "${N}" 1 > /dev/null
+        srun --ntasks=4 ./task1_experiment "${N}" 0 > /dev/null
+    fi
+
+    # Five measured runs. Across all 30 N values, each method appears
+    # first equally often, reducing systematic execution-order bias.
+    for RUN in 1 2 3 4 5; do
+        if (( (GLOBAL_INDEX + RUN) % 2 == 0 )); then
+            run_measured "${N}" 0 "${RUN}" 1
+            run_measured "${N}" 1 "${RUN}" 2
+        else
+            run_measured "${N}" 1 "${RUN}" 1
+            run_measured "${N}" 0 "${RUN}" 2
+        fi
+    done
+done
+
+echo
+echo "===== Part ${PART} complete ====="
+echo "Raw measured-run CSV: ${RAW_FILE}"
+echo "Per-rank evidence CSV: ${RANK_FILE}"
+echo "Metadata: ${META_FILE}"

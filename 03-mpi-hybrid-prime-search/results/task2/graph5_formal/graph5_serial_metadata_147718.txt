@@ -1,0 +1,15 @@
+Experiment: Graph 5 formal serial baseline
+Job ID: 147718
+Date: Sat Sep 19 14:58:51 AEST 2026
+Allocated node(s): student-caas-n01
+CPU model: AMD EPYC 7763 64-Core Processor
+Compiler: gcc (GCC) 11.2.0
+Compiler flags: -O3 -std=c11 -Wall -Wextra -Wpedantic
+Fixed N: 1000000000
+Cores allocated: 1
+Segment size (odd candidates): 65536
+Output method: buffered text writer
+Warm-up runs: 1
+Measured runs: 8
+Empirical speedup baseline: this serial overall wall-clock time
+Status: official Graph 5 evidence

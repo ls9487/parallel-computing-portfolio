@@ -1,0 +1,79 @@
+===== Graph 1/2 Formal OpenMP - Part 3 =====
+Job ID: 147700
+Node(s): student-caas-n01
+OpenMP threads: 16
+
+
+----- N=1000000000 warm-up -----
+N=1000000000 Run=1 Overall=2.577920s PrimeCount=50847534
+N=1000000000 Run=2 Overall=2.240701s PrimeCount=50847534
+N=1000000000 Run=3 Overall=2.122548s PrimeCount=50847534
+N=1000000000 Run=4 Overall=2.253829s PrimeCount=50847534
+N=1000000000 Run=5 Overall=2.489469s PrimeCount=50847534
+
+----- N=1020000000 warm-up -----
+N=1020000000 Run=1 Overall=2.242192s PrimeCount=51812321
+N=1020000000 Run=2 Overall=2.141864s PrimeCount=51812321
+N=1020000000 Run=3 Overall=2.329536s PrimeCount=51812321
+N=1020000000 Run=4 Overall=2.116909s PrimeCount=51812321
+N=1020000000 Run=5 Overall=2.237261s PrimeCount=51812321
+
+----- N=1040000000 warm-up -----
+N=1040000000 Run=1 Overall=2.204087s PrimeCount=52776212
+N=1040000000 Run=2 Overall=2.623631s PrimeCount=52776212
+N=1040000000 Run=3 Overall=2.920276s PrimeCount=52776212
+N=1040000000 Run=4 Overall=2.235741s PrimeCount=52776212
+N=1040000000 Run=5 Overall=2.915859s PrimeCount=52776212
+
+----- N=1060000000 warm-up -----
+N=1060000000 Run=1 Overall=2.273040s PrimeCount=53738557
+N=1060000000 Run=2 Overall=2.206552s PrimeCount=53738557
+N=1060000000 Run=3 Overall=2.233442s PrimeCount=53738557
+N=1060000000 Run=4 Overall=2.861226s PrimeCount=53738557
+N=1060000000 Run=5 Overall=3.238578s PrimeCount=53738557
+
+----- N=1080000000 warm-up -----
+N=1080000000 Run=1 Overall=2.403919s PrimeCount=54700635
+N=1080000000 Run=2 Overall=2.273884s PrimeCount=54700635
+N=1080000000 Run=3 Overall=2.447576s PrimeCount=54700635
+N=1080000000 Run=4 Overall=2.266771s PrimeCount=54700635
+N=1080000000 Run=5 Overall=2.306435s PrimeCount=54700635
+
+----- N=1100000000 warm-up -----
+N=1100000000 Run=1 Overall=2.292924s PrimeCount=55662470
+N=1100000000 Run=2 Overall=2.320713s PrimeCount=55662470
+N=1100000000 Run=3 Overall=2.362527s PrimeCount=55662470
+N=1100000000 Run=4 Overall=2.312177s PrimeCount=55662470
+N=1100000000 Run=5 Overall=2.395361s PrimeCount=55662470
+
+----- N=1120000000 warm-up -----
+N=1120000000 Run=1 Overall=2.413569s PrimeCount=56622753
+N=1120000000 Run=2 Overall=2.373928s PrimeCount=56622753
+N=1120000000 Run=3 Overall=2.423814s PrimeCount=56622753
+N=1120000000 Run=4 Overall=2.454117s PrimeCount=56622753
+N=1120000000 Run=5 Overall=2.484034s PrimeCount=56622753
+
+----- N=1140000000 warm-up -----
+N=1140000000 Run=1 Overall=2.455271s PrimeCount=57581414
+N=1140000000 Run=2 Overall=2.395696s PrimeCount=57581414
+N=1140000000 Run=3 Overall=2.387460s PrimeCount=57581414
+N=1140000000 Run=4 Overall=2.423392s PrimeCount=57581414
+N=1140000000 Run=5 Overall=2.615118s PrimeCount=57581414
+
+----- N=1160000000 warm-up -----
+N=1160000000 Run=1 Overall=2.731395s PrimeCount=58539733
+N=1160000000 Run=2 Overall=2.511790s PrimeCount=58539733
+N=1160000000 Run=3 Overall=3.383368s PrimeCount=58539733
+N=1160000000 Run=4 Overall=2.837973s PrimeCount=58539733
+N=1160000000 Run=5 Overall=2.648184s PrimeCount=58539733
+
+----- N=1180000000 warm-up -----
+N=1180000000 Run=1 Overall=2.482976s PrimeCount=59498032
+N=1180000000 Run=2 Overall=2.552411s PrimeCount=59498032
+N=1180000000 Run=3 Overall=2.482647s PrimeCount=59498032
+N=1180000000 Run=4 Overall=2.504651s PrimeCount=59498032
+N=1180000000 Run=5 Overall=2.543405s PrimeCount=59498032
+
+===== OpenMP Part 3 complete =====
+Raw CSV: graph12_openmp_part3_raw_147700.csv
+Metadata: graph12_openmp_part3_metadata_147700.txt
